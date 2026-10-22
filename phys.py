@@ -114,8 +114,8 @@ if __name__ == "__main__":
     curves["D2"] = extract(m2, sc2, np.round(np.arange(-0.6, 0.401, 0.01), 3), 0.0102, GEOM["D2"])
     # ---- D3: drain-bias split models (groups A, B: trained on |V_D| = 0.05, 0.10 V at 17 mV/s)
     for g in "AB":
-        p = os.path.join(L.OUT_DIR, "p3vd_k3", "models", f"{NAME}_{g}_s0.pt".replace(" ", "_").replace("/", "-"))
-        sc3 = pickle.load(open(os.path.join(L.OUT_DIR, "p3vd_k3", "models", f"{g}_scaler.pkl"), "rb")); m3 = L.MODELS[NAME](); m3.load_state_dict(torch.load(p))
+        p = os.path.join(L.OUT_DIR, f"p3vd_{TAG}", "models", f"{NAME}_{g}_s0.pt".replace(" ", "_").replace("/", "-"))
+        sc3 = pickle.load(open(os.path.join(L.OUT_DIR, f"p3vd_{TAG}", "models", f"{g}_scaler.pkl"), "rb")); m3 = L.MODELS[NAME](); m3.load_state_dict(torch.load(p))
         trn = [k for k in L.P3 if k.startswith(f"D3{g}") and ("0.05" in k or "0.10" in k)]; b3 = L.make_batch([L.P3[t] for t in trn], sc3)
         r, pm3 = check_and_refit(m3, sc3, b3, GEOM["D3"], f"D3{g}"); res.append(r); phys_table(pm3, GEOM["D3"]).assign(dataset=f"D3{g}").to_csv(os.path.join(OUT, f"{TAG}_D3{g}_branches.csv"), index=False)
         vd = -0.05 if g == "A" else 0.05

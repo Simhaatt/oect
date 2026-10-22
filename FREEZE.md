@@ -19,3 +19,9 @@ D4 slow I_D -0.07; the rule allowed at most -0.05).
 - Scaling: Scaler() on training records only.
 - D1b protocol: unchanged from version 1 (gate channel = channel identical across drain biases that spikes at the edges;
   split (a) train |V_D| = 0.1, 0.3 V, test 0.7, 1.2 V; split (b) D1 fit, two current scales refitted on the split-(a) training records).
+
+Note (after the freeze, recorded for completeness): with the symmetric drain share the AC symmetry error fell from 9.1% to 8.1%
+(max) and 1.0% (median); the remainder comes from the gate-leakage path, which this model sends to the source. Sending the
+leakage through drain and source with the same symmetric share ("symterm" variant) makes the AC test exact (3e-9) but lowers the
+D1 within-range R2 of I_D from 0.944 to 0.882 and raises the 0.4 V NRMSE from 11.2% to 12.8% (K = 3), so the data place the
+leakage at the source. Version 2 is kept; the leakage asymmetry is reported as a limitation.

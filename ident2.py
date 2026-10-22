@@ -39,6 +39,7 @@ else:   # the fixed-epoch fit is not fully converged; polish it so the profile s
     for ep in range(3000):
         opt.zero_grad(); lo = obj(m0); lo.backward(); torch.nn.utils.clip_grad_norm_(fr, 1.0); opt.step(); sch.step()
     print(f"polish: J {J_before:.4f} -> {float(obj(m0).item()):.4f}", flush=True); torch.save(m0.state_dict(), pol_p)
+if getattr(m0, "sym_share", False): SKIP.add("f_logit")          # unused in the symmetric-share model
 plist = [(k, p) for k, p in m0.named_parameters() if p.requires_grad and k not in SKIP]
 lab = [(k, j) for k, p in plist for j in range(p.numel())]
 with torch.no_grad():

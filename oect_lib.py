@@ -191,8 +191,8 @@ def nparams(m): return sum(p.numel() for p in m.parameters() if p.requires_grad)
 
 
 class HybridODE(nn.Module):
-    def __init__(self, kind="kan", n_states=3, hidden=4, use_res=True, leak_vd=False, spline_reg=None, spline_noise=0.05, veff=False, vd_norm=False, fixed_rates=False, q_knots=1, use_dl=True, fix_alpha=None, reduced=False, tied_g=False, a_init=0.5, sym_share=False):
-        super().__init__(); self.fixed_rates = fixed_rates; self.tied_g = tied_g; self.sym_share = sym_share     # rates independent of V_g and state (linear-circuit prior)
+    def __init__(self, kind="kan", n_states=3, hidden=4, use_res=True, leak_vd=False, spline_reg=None, spline_noise=0.05, veff=False, vd_norm=False, fixed_rates=False, q_knots=1, use_dl=True, fix_alpha=None, reduced=False, tied_g=False, a_init=0.5, sym_share=False, sym_term=False):
+        super().__init__(); self.fixed_rates = fixed_rates; self.tied_g = tied_g; self.sym_share = sym_share or sym_term; self.sym_term = sym_term     # rates independent of V_g and state (linear-circuit prior)
         self.kind, self.ns, self.use_res, self.leak_vd, self.veff = kind, n_states, use_res, leak_vd, veff
         # veff: the ionic networks see only the effective gate-channel voltage V_g - alpha*V_d (Bernards: alpha = 1/2),
         # and the drain-current correction is proportional to V_d. V_d then enters only through physically motivated paths.
@@ -339,7 +339,9 @@ class HybridODE(nn.Module):
             if getattr(self, "f_G", None) is not None: G = G + self.res_scale * self.f_G(Q.unsqueeze(-1)).squeeze(-1)
             idd = vdo * G - f * ich
         elif self.tied_g:
-            idd = vdo * (self.g0 + g1[0] * (C * sbar).sum(-1)) - f * ich
+            idd = vdo * (self.g0 + g1[0] * (C * sbar).sum(-1)) - f * (ig if self.sym_term else ich)
+        elif self.sym_term:    # the whole gate current (ionic + leakage) leaves through drain and source with the symmetric share
+            idd = vdo * (self.g0 + (g1 * sbar).sum(-1)) - f * ig
         else:
             idd = vdo * (self.g0 + (g1 * sbar).sum(-1)) - f * ich
         if self.f_res is not None:
@@ -624,6 +626,10 @@ for _K in (1, 2, 5):
 for _K in (3, 4):
     MODELS[f"Compact tied-G sym K{_K} symshare (C1t)"] = (lambda K=_K: HybridODE("compact", n_states=K, use_res=False, veff=True, vd_norm=True, fix_alpha=0.5, reduced=True, tied_g=True, a_init=0.5 * math.exp(-1), sym_share=True))
     MODELS[f"Compact closed-form reduced K{_K} symshare (C1r)"] = (lambda K=_K: HybridODE("compact", n_states=K, use_res=False, veff=True, vd_norm=True, fix_alpha=0.5, reduced=True, sym_share=True))
+for _K in (1, 2, 3, 4, 5):
+    MODELS[f"Compact closed-form sym K{_K} symterm (C1s)"] = (lambda K=_K: HybridODE("compact", n_states=K, use_res=False, veff=True, vd_norm=True, fix_alpha=0.5, sym_term=True))
+    MODELS[f"Compact closed-form reduced K{_K} symterm (C1r)"] = (lambda K=_K: HybridODE("compact", n_states=K, use_res=False, veff=True, vd_norm=True, fix_alpha=0.5, reduced=True, sym_term=True))
+    MODELS[f"Compact tied-G sym K{_K} symterm (C1t)"] = (lambda K=_K: HybridODE("compact", n_states=K, use_res=False, veff=True, vd_norm=True, fix_alpha=0.5, reduced=True, tied_g=True, a_init=0.5 * math.exp(-1), sym_term=True))
 MODELS["Compact closed-form sym K3 symshare (C1s)"] = lambda: HybridODE("compact", n_states=3, use_res=False, veff=True, vd_norm=True, fix_alpha=0.5, sym_share=True)
 MODELS["Compact closed-form sym symshare (C1s)"] = lambda: HybridODE("compact", n_states=4, use_res=False, veff=True, vd_norm=True, fix_alpha=0.5, sym_share=True)
 MAIN = "HybridODE-KAN (main)"

@@ -4,7 +4,7 @@ swapped (d=c, s=a), with a at +Vx and c at -Vx and the gate fixed. A symmetric m
 complex admittances over 1 mHz - 1 kHz, Vg = 0.1, 0.3, 0.5 V, Vx = 0.05, 0.2 V."""
 import os, subprocess, numpy as np, pandas as pd
 SP = "/home/claude/oect/run/out"
-MODELS = {"C1s K3 (final)": ("spice3", "oect_c1sk3"), "C1 (alpha fitted)": ("spice2", "oect_c1")}
+MODELS = {"C1s K3 sym-share (final)": ("spice3", "oect_c1sk3s"), "C1s K3 old share": ("spice3", "oect_c1sk3"), "C1s K4 old share (paper v1)": ("spice2", "oect_c1s"), "C1 (alpha fitted)": ("spice2", "oect_c1")}
 def run(lib_dir, sub, vg, vx, swap, drive):
     tag = f"acs_{sub}_{vg}_{vx}_{int(swap)}_{drive}"
     inst = f"X1 c g a {sub}" if swap else f"X1 a g c {sub}"

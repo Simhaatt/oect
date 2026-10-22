@@ -11,6 +11,7 @@ def params(m, sc):
                alpha=float(P["alpha"]), vg_a=float(P["vg_a"]), vg_b=float(P["vg_b"]), f0=float(P["f_logit"]), f1=float(P["f_vd"]),
                leak=P["leak"].tolist(), g0=float(P["g0"]), g1=P["g1"].tolist(), c=P["cm_c"].tolist(), d=P["cm_d"].tolist(),
                f_scale=(sc.ig_s / sc.id_s) if getattr(m, "sym_share", False) else 1.0)
+    out["leak_share"] = 1.0 if getattr(m, "sym_term", False) else 0.0   # 1: gate leakage leaves through drain/source like the ionic current
     if getattr(m, "sym_share", False): out["f0"] = 0.0          # physical drain share sigmoid(f1 V_D/VDR), 1/2 at V_D = 0
     if getattr(m, "tied_g", False): out["g1"] = [out["g1"][0] * float(np.exp(c_)) for c_ in P["log_C"]]
     if m.kind == "compact":
@@ -54,7 +55,8 @@ def subckt(p, name):
     for i in range(nodes): lines += [f"Cx{i} x{i} 0 1", f"Bx{i} 0 x{i} I={dsdt[i]}"]
     ig = f"{f9(p['ig_s'])}*(({ich})+{f9(p['leak'][0])}+{f9(p['leak'][1])}*{U})"
     fx = f"{f9(p.get('f_scale', 1.0))}*" + _sig(f"{f9(p['f0'])}+{f9(p['f1'])}*V(d,s)/{f9(p['vd_r'])}")
-    idd = f"{f9(p['id_s'])}*((V(d,s)/{f9(p['vd_s'])})*({cond})-{fx}*({ich}))"
+    lk = f"+{f9(p.get('leak_share', 0.0))}*({f9(p['leak'][0])}+{f9(p['leak'][1])}*{U})"
+    idd = f"{f9(p['id_s'])}*((V(d,s)/{f9(p['vd_s'])})*({cond})-{fx}*(({ich}){lk}))"
     lines += [f"Bg g s I={ig}", f"Bd d s I={idd}", f".ends {name}"]
     return "\n".join(lines) + "\n"
 
@@ -96,7 +98,7 @@ def veriloga(p, name, four_terminal=False):
         L.append("    ich = " + " + ".join(f"({f9(p['pi'][i])}*qe-V(x{i}))*kr{i}" for i in range(ns)) + f" + ({f9(p['qlin'])}*u-V(x{ns}))*{f9(p['kdl'])};")
     L.append(f"    f = {f9(p.get('f_scale', 1.0))}/(1+exp(-({f9(p['f0'])}+{f9(p['f1'])}*V(d,s)/{f9(p['vd_r'])})));")
     L.append(f"    I(g,s) <+ {f9(p['ig_s'])}*(ich + {f9(p['leak'][0])} + {f9(p['leak'][1])}*u);")
-    L.append(f"    I(d,s) <+ {f9(p['id_s'])}*((V(d,s)/{f9(p['vd_s'])})*G - f*ich);")
+    L.append(f"    I(d,s) <+ {f9(p['id_s'])}*((V(d,s)/{f9(p['vd_s'])})*G - f*(ich + {f9(p.get('leak_share', 0.0))}*({f9(p['leak'][0])} + {f9(p['leak'][1])}*u)));")
     L += ["  end", "endmodule"]
     return "\n".join(L) + "\n"
 
@@ -114,6 +116,7 @@ def veriloga_release(p, name="oect_c1s", four_terminal=False):
           ("IG0", p["ig_s"], "(0:inf)", "A", "gate-current scale"), ("ID0", p["id_s"], "(0:inf)", "A", "drain-current scale"),
           ("G0", p["g0"], "(-inf:inf)", "", "conductance offset (units of ID0/VD0)"),
           ("FS", p.get("f_scale", 1.0), "(0:inf)", "", "IG0/ID0 for the symmetric drain share (physical share = 1/(1+exp(-F1 V_D/VDR)))"),
+          ("LSH", p.get("leak_share", 0.0), "[0:1]", "", "1: gate leakage leaves through drain and source with the same share as the ionic current"),
           ("F0", p["f0"], "(-inf:inf)", "", "logit offset of the drain share (0 for the symmetric model)"), ("F1", p["f1"], "(-inf:inf)", "", "slope of the drain-share logit with V_D/VDR"),
           ("L0", p["leak"][0], "(-inf:inf)", "", "leakage offset (units of IG0)"), ("L1", p["leak"][1], "(-inf:inf)", "", "leakage slope with u (units of IG0)")]
     for i in range(ns):
@@ -139,5 +142,5 @@ def veriloga_release(p, name="oect_c1s", four_terminal=False):
               f"    I(x{i}) <+ ddt(V(x{i}));", f"    I(x{i}) <+ -(se{i}-V(x{i}))*kr{i};"]
     L.append("    G = G0" + "".join(f" + G1_{i}*V(x{i})" for i in range(ns)) + ";")
     L.append("    ich = " + " + ".join(f"CAP{i}*(se{i}-V(x{i}))*kr{i}" for i in range(ns)) + ";")
-    L += ["    f = FS/(1+exp(-(F0+F1*V(d,s)/VDR)));", "    I(g,s) <+ IG0*(ich + L0 + L1*u);", "    I(d,s) <+ ID0*((V(d,s)/VD0)*G - f*ich);", "  end", "endmodule"]
+    L += ["    f = FS/(1+exp(-(F0+F1*V(d,s)/VDR)));", "    I(g,s) <+ IG0*(ich + L0 + L1*u);", "    I(d,s) <+ ID0*((V(d,s)/VD0)*G - f*(ich + LSH*(L0 + L1*u)));", "  end", "endmodule"]
     return "\n".join(L) + "\n"
