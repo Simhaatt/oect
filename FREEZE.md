@@ -1,3 +1,26 @@
+# Frozen final model, version 3 (22 Oct 2026; protocol change only, model equations as in version 2)
+
+Why version 3: the fixed-epoch Adam fits of version 2 stopped short of the optimum (D1 objective 88.8 after 600 epochs,
+76.3 with L-BFGS). The protocol now ends every closed-form compact fit with an L-BFGS polish. The protocol change was
+committed (41ebdbc) before the version-3 runs; the decision to make it was taken after the version-2 results were seen.
+
+- Model: unchanged from version 2 ("Compact closed-form sym K3 symshare (C1s)", 28 trainable / 22 independent parameters).
+- Protocol: version-2 Adam schedule unchanged, then L-BFGS (strong Wolfe line search, double precision) on the same loss
+  (including the transfer-curve term where used), POLISH=1 in oect_lib.py:
+  D1 and D3: up to 3 rounds of 400 iterations (stop when the loss changes by < 1e-9 relative);
+  D2 and D4: 1 round of 100 iterations (cost).
+- Applied only to the closed-form models (C1s, C1t, K ablation); learned models and earlier baselines keep the Adam-only protocol.
+- Decisions under version 3 (rules stated before version 2, applied unchanged):
+  - K rule: no K satisfies it (K = 3 misses the best I_G R2 (K = 5, 0.977) by 0.017; K = 4 and K = 5 fail on I_D,
+    0.775 and -2.0, through over-fitting the 0.4 V extrapolation). K = 3 is kept; recorded as a deviation from the rule.
+  - C1t: fails again (D2 10 Hz |I_D| R2 -0.10 vs 0.74; D4 10 Hz |I_D| -0.11, |I_G| -0.08 relative to C1s).
+  - Item 12 (AC loss on D2): passes (10 Hz |I_D| R2 0.74 -> 0.99, |I_G| 0.97 -> 0.98; ngspice peak g_m 0.86x -> 0.94x of
+    measured), so the D2 fine-tune uses the AC loss (AC_WEIGHT=1). The no-AC numbers are also reported.
+- Stages: interp_c1sk3sPT, d1kP, d1TkP, extkP, extTkP, d2_c1sk3sP, d2ac_c1sk3sP, p3rate_c1sk3sP, p3vd_c1sk3sP,
+  d4_c1sk3sP, ms_c1sk3sP, d1vgm_c1sk3sP, d1vgp_c1sk3sP, extract_c1sk3sP; profile likelihood out/ident3/c1sk3sPr_*.
+
+---
+
 # Frozen final model, version 2 (22 Oct 2026; supersedes version 1, commit af3b3ad5)
 
 Why version 2: the AC source/drain symmetry test (item 10, McAndrew 2006) showed that the drain-share term of version 1

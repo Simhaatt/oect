@@ -445,7 +445,7 @@ MODELS = {
 def dc_amp(x, k):
     """Slow part (moving average over one drive period) and 10 Hz amplitude (sqrt(2) x moving RMS of the rest).
     Both are independent of the phase of the drive, which is not stored for the D4 records."""
-    ker = torch.ones(1, 1, k, device=x.device) / k
+    ker = torch.ones(1, 1, k, device=x.device, dtype=x.dtype) / k
     mav = lambda y: F.conv1d(F.pad(y.unsqueeze(1), (k // 2, k - 1 - k // 2), mode="replicate"), ker).squeeze(1)
     dc = mav(x); amp = torch.sqrt(2 * mav((x - dc) ** 2) + 1e-12); return dc, amp
 
@@ -464,7 +464,7 @@ def loss_fn(out, b, lam_ig=LAMBDA_IG):
     l_ig = ((((out["ig"] - b["ig_n"]) ** 2) * m).sum(1) / n * b["w_ig"]).mean()
     L = l_id + lam_ig * l_ig
     if "ac_n" in b and AC_WEIGHT > 0:      # AC part = signal minus its moving average over one drive period
-        k = int(b["ac_n"]); ker = torch.ones(1, 1, k, device=m.device) / k
+        k = int(b["ac_n"]); ker = torch.ones(1, 1, k, device=m.device, dtype=m.dtype) / k
         def ac(x): return x - F.conv1d(F.pad(x.unsqueeze(1), (k // 2, k - 1 - k // 2), mode="replicate"), ker).squeeze(1)
         for q, lam in (("id", 1.0), ("ig", lam_ig)):
             e_t, e_p = ac(b[q + "_n"]), ac(out[q]); v = ((e_t ** 2) * m).sum() / m.sum()
@@ -495,7 +495,7 @@ def train(model, b_train, epochs, lr=3e-3, lam_ig=LAMBDA_IG, params=None, verbos
         hist.append((L.item(), lid, lig))
         if verbose and (ep % max(1, epochs // 5) == 0 or ep == epochs - 1): print(f"  ep {ep:4d} loss {L.item():.4e} (Id {lid:.3e}, Ig {lig:.3e})")
     if POLISH and getattr(model, "kind", None) in POLISH_KINDS and params is None:
-        lp = polish(model, b_train, lam_ig, tb, tr_w); hist.append((lp, np.nan, np.nan))
+        lp = polish(model, b_train, lam_ig, tb, tr_w, max_iter=int(os.environ.get("POLISH_ITERS", "400")), rounds=int(os.environ.get("POLISH_ROUNDS", "3"))); hist.append((lp, np.nan, np.nan))
     return dict(hist=hist, sec_per_epoch=(time.time() - t0) / max(1, len(hist)))
 
 POLISH = os.environ.get("POLISH", "0") == "1"

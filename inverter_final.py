@@ -1,7 +1,7 @@
 """Item 14: resistive-load inverter with the released Verilog-A model (oect_c1s, final parameters) compiled with ADMS into ngspice,
 and with the subcircuit, same circuit as before (R_L = 100 ohm, V_DD = -0.4 V, 0/0.5 V gate pulses of 1 s)."""
 import os, subprocess, numpy as np, json
-SP = "/home/claude/oect/run/out/spice3"; NG = "/opt/ngsrc/ngspice_c1sk3s"
+TAG = os.environ.get("TAG", "c1sk3s"); SP = "/home/claude/oect/run/out/spice3"; NG = f"/opt/ngsrc/ngspice_{TAG}"
 def run(dev_lines, tag, ng):
     net = f"""* inverter {tag}
 {dev_lines}
@@ -18,7 +18,7 @@ wrdata {tag}.dat v(d) v(g)
 """
     open(os.path.join(SP, tag + ".cir"), "w").write(net); subprocess.run([ng, "-b", tag + ".cir"], cwd=SP, capture_output=True, timeout=600)
     return np.loadtxt(os.path.join(SP, tag + ".dat"))
-a = run(".include oect_c1sk3s.lib\nX1 d g 0 oect_c1sk3s", "inverter_c1sk3s_subckt", "ngspice")
-b = run(".model oectm nmos level=44\nM1 d g 0 0 oectm", "inverter_c1sk3s_va", NG)
+a = run(f".include oect_{TAG}.lib\nX1 d g 0 oect_{TAG}", f"inverter_{TAG}_subckt", "ngspice")
+b = run(".model oectm nmos level=44\nM1 d g 0 0 oectm", f"inverter_{TAG}_va", NG)
 n = min(len(a), len(b)); r = dict(vout_min=float(a[:, 1].min()), vout_max=float(a[:, 1].max()), va_vs_subckt_max_abs_V=float(np.abs(a[:n, 1] - b[:n, 1]).max()))
-json.dump(r, open(os.path.join(SP, "inverter_final.json"), "w"), indent=1); print(r)
+json.dump(r, open(os.path.join(SP, f"inverter_{TAG}.json"), "w"), indent=1); print(r)

@@ -38,6 +38,11 @@ wrdata {tag}.dat i(Vd)
 rows = []
 for N in (25, 50, 100, 200, 400):
     rows.append(dict(model=f"FD diffusion, N = {N}", nodes=N, seconds=run(ladder(N), "fdoect", f"fd{N}")))
-comp = open(os.path.join(SP, "oect_c1sk3s.lib")).read() if os.path.exists(os.path.join(SP, "oect_c1sk3s.lib")) else None
-if comp: rows.append(dict(model="compact C1s (K = 3)", nodes=3, seconds=run(comp, "oect_c1sk3s", "rt_c1sk3s")))
-D_ = pd.DataFrame(rows); D_.to_csv(os.path.join(SP, "fd_runtime.csv"), index=False); print(D_.to_string())
+TAG = os.environ.get("TAG", "c1sk3s"); comp = open(os.path.join(SP, f"oect_{TAG}.lib")).read()
+rows.append(dict(model="compact C1s (K = 3), subcircuit", nodes=3, seconds=run(comp, f"oect_{TAG}", f"rt_{TAG}")))
+va = open(os.path.join(SP, f"rt_{TAG}.cir")).read().replace(f".include rt_{TAG}.lib", ".model oectm nmos level=44").replace(f"X1 d g 0 oect_{TAG}", "M1 d g 0 0 oectm").replace(f"rt_{TAG}.dat", f"rt_va_{TAG}.dat")
+open(os.path.join(SP, f"rt_va_{TAG}.cir"), "w").write(va); ts = []
+for rep in range(3):
+    t0 = time.time(); subprocess.run([f"/opt/ngsrc/ngspice_{TAG}", "-b", f"rt_va_{TAG}.cir"], capture_output=True, cwd=SP); ts.append(time.time() - t0)
+rows.append(dict(model="compact C1s (K = 3), compiled Verilog-A (ADMS)", nodes=3, seconds=float(np.median(ts))))
+D_ = pd.DataFrame(rows); D_.to_csv(os.path.join(SP, f"fd_runtime_{TAG}.csv"), index=False); print(D_.to_string())

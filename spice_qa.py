@@ -3,7 +3,7 @@ import os, pickle, json, time, subprocess, numpy as np, pandas as pd, torch
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 import oect_lib as L, compact_spice as CS
 SP = os.path.join(L.OUT_DIR, os.environ.get("SPDIR", "spice2")); os.makedirs(SP, exist_ok=True)
-MOD = {"c1": ("Compact closed-form 4b Veff (C1)", "interpC1"), "c1s": ("Compact closed-form sym (C1s)", "interpC1sT"), "c2s": ("Compact Bernards sym (C2s)", "interpC2sT"), "c1sk3": ("Compact closed-form sym K3 (C1s)", "interp_c1sk3T"), "c1sk3s": ("Compact closed-form sym K3 symshare (C1s)", "interp_c1sk3sT")}
+MOD = {"c1": ("Compact closed-form 4b Veff (C1)", "interpC1"), "c1s": ("Compact closed-form sym (C1s)", "interpC1sT"), "c2s": ("Compact Bernards sym (C2s)", "interpC2sT"), "c1sk3": ("Compact closed-form sym K3 (C1s)", "interp_c1sk3T"), "c1sk3s": ("Compact closed-form sym K3 symshare (C1s)", "interp_c1sk3sT"), "c1sk3sP": ("Compact closed-form sym K3 symshare (C1s)", "interp_c1sk3sPT")}
 if os.environ.get('MODS'): MOD = {k: v for k, v in MOD.items() if k in os.environ['MODS'].split(',')}
 def load(tag):
     name, st = MOD[tag]; m = L.MODELS[name](); m.load_state_dict(torch.load(os.path.join(L.OUT_DIR, st, "models", "main_all_s0.pt"))); m.eval()
