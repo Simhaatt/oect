@@ -11,4 +11,6 @@
 - Scaling: Scaler() on training records (current scales = max |I| in training; V_G mapped to [-1, 1] over the applied range).
 - D1b protocol (decided before opening D1b): gate channel = the channel identical across drain biases that spikes at the gate edges;
   split (a): train on the two smallest |V_D| (both polarities), test on the rest; split (b): D1 fit (all six records + transfer shape),
-  refit only the two current scales (I_G0, I_D0) on nothing but a least-squares scale per current, predict every D1b record.
+  refit only the two current scales (one least-squares factor for I_G and one for I_D, fitted on the split-(a) training records),
+  keep every other D1 parameter and the D1 voltage scaling, and predict the split-(a) test records. Metrics: R2 and NRMSE of I_D and I_G per record,
+  medians over the test records; charge per pulse.
