@@ -1,16 +1,21 @@
-# Frozen final model (written before the D1b test, item 7)
+# Frozen final model, version 2 (22 Oct 2026; supersedes version 1, commit af3b3ad5)
 
-- Model: "Compact closed-form sym K3 (C1s)" in oect_lib.py: HybridODE("compact", n_states=3, use_res=False, veff=True, vd_norm=True, fix_alpha=0.5)
+Why version 2: the AC source/drain symmetry test (item 10, McAndrew 2006) showed that the drain-share term of version 1
+broke symmetry outside DC (physical share f*I_D0/I_G0 is not 1/2 at V_D = 0; up to 9% difference in AC admittances).
+Version 2 fixes the physical drain share to sigmoid(f1 * V_D / 0.4): 1/2 at V_D = 0 and share(V) + share(-V) = 1.
+With it, the K rule (smallest K with within-range R2 of I_D and I_G within 0.01 of the best K; D1, no transfer constraint)
+again gives K = 3, and C1t again fails the pre-stated adoption rule (D2 R2 of I_G -0.13, D3 drain-bias R2 of I_G -0.41,
+D4 slow I_D -0.07; the rule allowed at most -0.05).
+
+- Model: "Compact closed-form sym K3 symshare (C1s)" in oect_lib.py:
+  HybridODE("compact", n_states=3, use_res=False, veff=True, vd_norm=True, fix_alpha=0.5, sym_share=True)
   - s_eq,i = b_i + a_i * sigmoid((u - v_i)/w_i);  1/k_i = exp(c_i + d_i u);  u = (V_G - V_D/2 - v_c)/v_r
-  - I_G = I_G0 (sum C_i ds_i/dt + l0 + l1 u);  I_D = I_D0 [(V_D/V_D0)(g0 + sum g1_i s_i) - f(V_D) sum C_i ds_i/dt],  f = sigmoid(f0 + f1 V_D/0.4)
-  - K = 3 chosen by the pre-stated rule (smallest K with within-range R2 of I_D and I_G within 0.01 of the best K; D1, no transfer constraint).
-  - Tied-conductance variant C1t not adopted (within-range R2 of I_D 0.780 vs 0.916; rule required within 0.02).
+  - I_G = I_G0 (sum C_i ds_i/dt + l0 + l1 u)
+  - I_D = I_D0 (V_D/V_D0)(g0 + sum g1_i s_i) - share(V_D) * I_G0 sum C_i ds_i/dt,  share = sigmoid(f1 V_D / 0.4)
+  - 28 trainable parameters, 22 after removing the two exact degeneracies (C_i = 1, b_i = 0).
 - Loss: mean over records of variance-normalised squared error of I_D and I_G (lambda = 1); + transfer-curve shape loss (weight 1) where stated.
-- Optimiser: Adam, full batch, cosine schedule, gradient clip 1; lr 1e-2 (cm_* params), 2e-2 (g, C, f, leak); 600 epochs (D1-type data).
-- Initialisation: defaults in HybridODE (deterministic; seed 0).
-- Scaling: Scaler() on training records (current scales = max |I| in training; V_G mapped to [-1, 1] over the applied range).
-- D1b protocol (decided before opening D1b): gate channel = the channel identical across drain biases that spikes at the gate edges;
-  split (a): train on the two smallest |V_D| (both polarities), test on the rest; split (b): D1 fit (all six records + transfer shape),
-  refit only the two current scales (one least-squares factor for I_G and one for I_D, fitted on the split-(a) training records),
-  keep every other D1 parameter and the D1 voltage scaling, and predict the split-(a) test records. Metrics: R2 and NRMSE of I_D and I_G per record,
-  medians over the test records; charge per pulse.
+- Optimiser: Adam, full batch, cosine schedule, gradient clip 1; lr 1e-2 (closed-form parameters), 2e-2 (g, C, f, leak);
+  600 epochs (D1), 400 (D3), 200 (D2, D4). Default initialisation, seed 0.
+- Scaling: Scaler() on training records only.
+- D1b protocol: unchanged from version 1 (gate channel = channel identical across drain biases that spikes at the edges;
+  split (a) train |V_D| = 0.1, 0.3 V, test 0.7, 1.2 V; split (b) D1 fit, two current scales refitted on the split-(a) training records).

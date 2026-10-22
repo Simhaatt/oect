@@ -1,8 +1,9 @@
 """Staged parameter extraction and identifiability for the symmetric compact models (C1s, C2s) on D1."""
 import os, sys, time, pickle, json, numpy as np, pandas as pd, torch
 import oect_lib as L
-OUT = os.path.join(L.OUT_DIR, "extract"); os.makedirs(OUT, exist_ok=True)
+OUT = os.path.join(L.OUT_DIR, os.environ.get("EX_DIR", "extract")); os.makedirs(OUT, exist_ok=True)
 NAMES = {"C1s": "Compact closed-form sym (C1s)", "C1r": "Compact closed-form reduced (C1r)", "C2s": "Compact Bernards sym (C2s)"}
+if os.environ.get("EX_FULL"): NAMES = {"C1s": os.environ["EX_FULL"], "C1r": os.environ["EX_RED"]}
 STATIC = {"compact": ["cm_a", "cm_b", "cm_v", "cm_lw", "g0", "g1"], "bh-compact": ["q_amp", "q_u0", "q_lw", "q_phi", "g0", "g1", "g2"]}
 sc = L.Scaler([L.SEQ[t] for t in L.D1_IDS], vg_range=L.D1_VG_RANGE); b = L.make_batch([L.SEQ[t] for t in L.D1_IDS], sc)
 tb = L.make_transfer_batch(L.transfer_targets(), sc, hold_T=1)

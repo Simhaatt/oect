@@ -117,7 +117,7 @@ def make_batch(seqs, sc, mask_from=None, per_seq_weight=True):
         out["mask"][b, :n] = 1 if "m" not in s else s["m"]
         if mask_from is not None: out["mask"][b, :mask_from] = 0
         out["vg_init"][b] = s.get("vg_init", s["vg"][0])
-    out["vgn"] = (out["vg"] - sc.vg_c) / sc.vg_r; out["vdn"] = out["vd"] / sc.vd_r; out["vg_r"] = np.float32(sc.vg_r); out["vd_s"] = np.float32(getattr(sc, "vd_s", 1.0))
+    out["vgn"] = (out["vg"] - sc.vg_c) / sc.vg_r; out["vdn"] = out["vd"] / sc.vd_r; out["vg_r"] = np.float32(sc.vg_r); out["vd_s"] = np.float32(getattr(sc, "vd_s", 1.0)); out["ig_over_id"] = np.float32(sc.ig_s / sc.id_s)
     out["vg_init_n"] = (out["vg_init"] - sc.vg_c) / sc.vg_r
     out["ig_n"] = out["ig"] / sc.ig_s; out["id_n"] = out["id"] / sc.id_s
     # loss weights: 1/variance of each sequence's target (loss = mean over sequences of 1 - R^2),
@@ -191,8 +191,8 @@ def nparams(m): return sum(p.numel() for p in m.parameters() if p.requires_grad)
 
 
 class HybridODE(nn.Module):
-    def __init__(self, kind="kan", n_states=3, hidden=4, use_res=True, leak_vd=False, spline_reg=None, spline_noise=0.05, veff=False, vd_norm=False, fixed_rates=False, q_knots=1, use_dl=True, fix_alpha=None, reduced=False, tied_g=False, a_init=0.5):
-        super().__init__(); self.fixed_rates = fixed_rates; self.tied_g = tied_g     # rates independent of V_g and state (linear-circuit prior)
+    def __init__(self, kind="kan", n_states=3, hidden=4, use_res=True, leak_vd=False, spline_reg=None, spline_noise=0.05, veff=False, vd_norm=False, fixed_rates=False, q_knots=1, use_dl=True, fix_alpha=None, reduced=False, tied_g=False, a_init=0.5, sym_share=False):
+        super().__init__(); self.fixed_rates = fixed_rates; self.tied_g = tied_g; self.sym_share = sym_share     # rates independent of V_g and state (linear-circuit prior)
         self.kind, self.ns, self.use_res, self.leak_vd, self.veff = kind, n_states, use_res, leak_vd, veff
         # veff: the ionic networks see only the effective gate-channel voltage V_g - alpha*V_d (Bernards: alpha = 1/2),
         # and the drain-current correction is proportional to V_d. V_d then enters only through physically motivated paths.
@@ -324,6 +324,8 @@ class HybridODE(nn.Module):
             s = seq + (s - seq) * torch.exp(-k * dt[:, t:t + 1]); ss.append(s)
         S = torch.stack(ss, 1)                                          # [B,T+1,ns]
         C = self.log_C.exp(); f = torch.sigmoid(self.f_logit + self.f_vd * vdn_true)
+        if self.sym_share:     # physical drain share = sigmoid(f1 V_D/0.4): 1/2 at V_D = 0 and share(V) + share(-V) = 1 (source/drain symmetric in AC)
+            f = torch.sigmoid(self.f_vd * vdn_true) * b.get("ig_over_id", torch.tensor(1.0))
         g1 = self.g1
         if self.kind == "diffusion": C = C[:1].expand(self.ns); g1 = self.g1[:1].expand(self.ns)   # one capacitance, one conductance slope
         if self.kind.startswith("bh"): C = torch.ones(S.shape[-1], device=S.device)
@@ -617,5 +619,12 @@ for _K in (1, 2, 3, 5):
     MODELS[f"Compact closed-form reduced K{_K} (C1r)"] = (lambda K=_K: HybridODE("compact", n_states=K, use_res=False, veff=True, vd_norm=True, fix_alpha=0.5, reduced=True))
     MODELS[f"Compact closed-form sym K{_K} (C1s)"] = (lambda K=_K: HybridODE("compact", n_states=K, use_res=False, veff=True, vd_norm=True, fix_alpha=0.5))
     MODELS[f"Compact tied-G sym K{_K} (C1t)"] = (lambda K=_K: HybridODE("compact", n_states=K, use_res=False, veff=True, vd_norm=True, fix_alpha=0.5, reduced=True, tied_g=True, a_init=0.5 * math.exp(-1)))
+for _K in (1, 2, 5):
+    MODELS[f"Compact closed-form sym K{_K} symshare (C1s)"] = (lambda K=_K: HybridODE("compact", n_states=K, use_res=False, veff=True, vd_norm=True, fix_alpha=0.5, sym_share=True))
+for _K in (3, 4):
+    MODELS[f"Compact tied-G sym K{_K} symshare (C1t)"] = (lambda K=_K: HybridODE("compact", n_states=K, use_res=False, veff=True, vd_norm=True, fix_alpha=0.5, reduced=True, tied_g=True, a_init=0.5 * math.exp(-1), sym_share=True))
+    MODELS[f"Compact closed-form reduced K{_K} symshare (C1r)"] = (lambda K=_K: HybridODE("compact", n_states=K, use_res=False, veff=True, vd_norm=True, fix_alpha=0.5, reduced=True, sym_share=True))
+MODELS["Compact closed-form sym K3 symshare (C1s)"] = lambda: HybridODE("compact", n_states=3, use_res=False, veff=True, vd_norm=True, fix_alpha=0.5, sym_share=True)
+MODELS["Compact closed-form sym symshare (C1s)"] = lambda: HybridODE("compact", n_states=4, use_res=False, veff=True, vd_norm=True, fix_alpha=0.5, sym_share=True)
 MAIN = "HybridODE-KAN (main)"
 D1_IDS = sorted([t for t in SEQ if t.startswith("D1_")])

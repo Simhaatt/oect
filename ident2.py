@@ -31,6 +31,14 @@ elif REF_FULL:
     print("reduced map max |diff| id ig:", float((o1["id"] - o2["id"]).abs().max()), float((o1["ig"] - o2["ig"]).abs().max()))
     torch.save(m0.state_dict(), ref_p)
 else: L.train(m0, b, 600, lr=1e-2, tb=tb, tr_w=1.0); torch.save(m0.state_dict(), ref_p)
+pol_p = os.path.join(OUT, f"{tag}_ref_polished.pt")
+if os.path.exists(pol_p): m0.load_state_dict(torch.load(pol_p))
+else:   # the fixed-epoch fit is not fully converged; polish it so the profile starts at an optimum
+    fr = [q for kk, q in m0.named_parameters() if q.requires_grad and kk not in SKIP]
+    J_before = float(obj(m0).item()); opt = torch.optim.Adam(fr, lr=3e-3); sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, 3000)
+    for ep in range(3000):
+        opt.zero_grad(); lo = obj(m0); lo.backward(); torch.nn.utils.clip_grad_norm_(fr, 1.0); opt.step(); sch.step()
+    print(f"polish: J {J_before:.4f} -> {float(obj(m0).item()):.4f}", flush=True); torch.save(m0.state_dict(), pol_p)
 plist = [(k, p) for k, p in m0.named_parameters() if p.requires_grad and k not in SKIP]
 lab = [(k, j) for k, p in plist for j in range(p.numel())]
 with torch.no_grad():
@@ -54,6 +62,7 @@ print(f"{tag}: p={p} N={N} SSR={SSR:.3f} s2={s2:.4g} threshold dJ={THR:.4g} J0={
 def refit(m, k, j, val, epochs=150):
     P = dict(m.named_parameters()); tgt = P[k]
     mask = torch.ones_like(tgt); mask.view(-1)[j] = 0
+    val = float(val)
     with torch.no_grad(): tgt.view(-1)[j] = val
     free = [q for kk, q in m.named_parameters() if q.requires_grad and kk not in SKIP]
     opt = torch.optim.Adam(free, lr=3e-3); sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, epochs)
@@ -74,7 +83,15 @@ for idx, (k, j) in enumerate(lab):
         m = copy.deepcopy(m0); mult = 0.5; last = 0.0; crossed = False
         while mult <= 3 ** 5 * 3 + 1e-9:
             off = side * mult * step; d = refit(m, k, j, th + off) - J0; prof[off] = d
-            if d > THR: crossed = True; break
+            if d > THR:
+                crossed = True
+                if mult == 0.5:          # crossed already at the first grid point: refine towards the optimum
+                    mh = 0.25
+                    for _ in range(6):
+                        mt = copy.deepcopy(m0); dh = refit(mt, k, j, th + side * mh * step) - J0; prof[side * mh * step] = dh
+                        if dh <= THR: break
+                        mh /= 2
+                break
             mult = mult + 0.5 if mult < 3 else mult * 2
         prof[f"crossed{'+' if side > 0 else '-'}"] = crossed
     offs = sorted(o for o in prof if isinstance(o, float)); vals = [prof[o] for o in offs]

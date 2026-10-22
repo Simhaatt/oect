@@ -13,7 +13,7 @@ import oect_lib as L
 OUT = os.path.join(L.OUT_DIR, "phys"); os.makedirs(OUT, exist_ok=True)
 NAME = os.environ.get("FINAL", "Compact closed-form sym K3 (C1s)"); TAG = os.environ.get("FTAG", "c1sk3")
 GEOM = {   # cm; None = not reported in the source paper
-    "D1": dict(L=None, W=None, d=None, Lc=0.0, src="Zhang & Bisquert 2025 (paper not accessible here)"),
+    "D1": dict(L=50e-4, W=0.1, d=200e-7, Lc=0.0, src="Zhang & Bisquert 2025 (open copy, Zenodo 18323917): L = 50 um, W = 1 mm, d = 200 nm; polymer overlap on the contacts not stated, taken as 0"),
     "D2": dict(L=20e-4, W=100e-4, d=36.12e-7, Lc=100e-4, src="Kim et al. 2024, MATLAB source in the Zenodo deposit"),
     "D3": dict(L=50e-4, W=3.0, d=None, Lc=0.0, src="Bisquert, Ilyassov, Tessler 2024: Ossila S161, 30 mm x 50 um; thickness not reported"),
 }
@@ -42,7 +42,7 @@ class PhysC1s(nn.Module):
     """Same equations as HybridODE 'compact' (alpha = 1/2), parameters in physical units, stored relative to reference
     magnitudes so Adam works on O(1) numbers. Branch charge Q_i in C; conductance slope per branch as a mobility."""
     def __init__(self, m, sc, geo):
-        super().__init__(); self.sc, self.geo = sc, geo; K = m.ns; d = lambda x: x.detach().double().clone()
+        super().__init__(); self.sc, self.geo = sc, geo; K = m.ns; self.sym = getattr(m, 'sym_share', False); d = lambda x: x.detach().double().clone()
         C = d(m.log_C).exp(); self.Aratio = 1.0
         Lcm = geo["L"] if geo["L"] else 1.0                              # without L, "mobility" is reported per cm^2 of L^2
         if geo["L"]: self.Aratio = (geo["L"] + 2 * geo["Lc"]) * geo["W"] / (geo["L"] * geo["W"])
@@ -68,7 +68,8 @@ class PhysC1s(nn.Module):
         slope = self.get("mu") / self.Lcm ** 2 / self.Aratio            # dG/dQ_i (S/C)
         G = self.get("G0") + (slope * qbar).sum(-1)
         f = torch.sigmoid(self.get("f0") + self.get("f1") * vd / L.VD_REF)
-        ig = ich + self.get("I0") + self.get("I1") * ve; idd = vd * G - (sc.id_s / sc.ig_s) * f * ich   # physical drain share = f * I_D0 / I_G0
+        ig = ich + self.get("I0") + self.get("I1") * ve; share = torch.sigmoid(self.get("f1") * vd / L.VD_REF) if self.sym else (sc.id_s / sc.ig_s) * f
+        idd = vd * G - share * ich   # physical drain share
         return dict(ig=(ig / sc.ig_s).float(), id=(idd / sc.id_s).float())
 
 def check_and_refit(m, sc, b, geo, label, tb=None):
