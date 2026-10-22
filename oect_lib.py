@@ -494,7 +494,36 @@ def train(model, b_train, epochs, lr=3e-3, lam_ig=LAMBDA_IG, params=None, verbos
         L.backward(); torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0); opt.step(); sched.step()
         hist.append((L.item(), lid, lig))
         if verbose and (ep % max(1, epochs // 5) == 0 or ep == epochs - 1): print(f"  ep {ep:4d} loss {L.item():.4e} (Id {lid:.3e}, Ig {lig:.3e})")
+    if POLISH and getattr(model, "kind", None) in POLISH_KINDS and params is None:
+        lp = polish(model, b_train, lam_ig, tb, tr_w); hist.append((lp, np.nan, np.nan))
     return dict(hist=hist, sec_per_epoch=(time.time() - t0) / max(1, len(hist)))
+
+POLISH = os.environ.get("POLISH", "0") == "1"
+POLISH_KINDS = ("compact", "diffusion", "bernards", "bh-compact")
+def polish(model, b_train, lam_ig=LAMBDA_IG, tb=None, tr_w=0.0, max_iter=400, rounds=3):
+    """L-BFGS (strong Wolfe) in double precision after the Adam phase, on the same loss. Revision-3 protocol for closed-form models."""
+    dd = lambda d: {k: (v.double() if torch.is_tensor(v) and v.is_floating_point() else v) for k, v in d.items()}
+    bb = dd(b_train); tbb = None if tb is None else dict(tb, batch=dd(tb["batch"]), target=tb["target"].double())
+    model.double(); params = [p for p in model.parameters() if p.requires_grad]
+    def full():
+        L_ = loss_fn(model(bb), bb, lam_ig)[0]
+        if tbb is not None and tr_w > 0: L_ = L_ + tr_w * transfer_loss(model, tbb)
+        return L_
+    with torch.no_grad(): l0 = float(full())
+    for r in range(rounds):
+        opt = torch.optim.LBFGS(params, lr=1, max_iter=max_iter, tolerance_grad=1e-10, tolerance_change=1e-13, history_size=50, line_search_fn="strong_wolfe")
+        def closure():
+            opt.zero_grad(); L_ = full()
+            if torch.isfinite(L_): L_.backward()
+            return L_
+        try: opt.step(closure)
+        except Exception as e: print("polish error", e); break
+        with torch.no_grad(): l1 = float(full())
+        if not np.isfinite(l1): break
+        if abs(l0 - l1) < 1e-9 * max(abs(l0), 1e-12): break
+        l0 = l1
+    model.float()
+    return l0
 
 def r2(y, yh, w=None):
     w = np.ones_like(y) if w is None else w
