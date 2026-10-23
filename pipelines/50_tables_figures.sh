@@ -1,8 +1,8 @@
 #!/bin/bash
 # Tables and figures of the paper from the stage outputs in out/.
 # usage (from the repository root): bash pipelines/50_tables_figures.sh
-# The figure scripts for the circuit checks (fig12, fig13) also read the ngspice .dat files in out/spice2, out/spice3,
-# which are not shipped in results/ (size); they are written by 10_final_model.sh B.
+# fig13 reads the ngspice .dat results in out/spice3, which are not shipped (size): run 45_spice_rerun.sh first, or
+# 10_final_model.sh B.
 set -uo pipefail; cd "$(dirname "$0")/../code"
 python3 rev4_tables.py              > ../out/rev4_tables.log 2>&1          # K ablation, C1n vs C1tn, final summary
 python3 baseline_table.py           > ../out/baseline_table.log 2>&1       # polished closed-form baselines

@@ -19,7 +19,7 @@ The two template fixes (needed with ADMS 2.3.7 and the ngspice 42 templates; the
 `ngspiceMODULEdefs.h.xml` loses `#define $(module)numStates 0`, which clashes with the enum of the same name.
 
 Check of a fresh build: `setup_ngspice_adms.sh` followed by `SPDIR=spice3 python3 spice/va_verify.py c1sk3sN spice/bin/ngspice_c1sk3sN`
-(netlists from `10_final_model.sh B` or from `pipelines/05_use_shipped_results.sh` plus the ngspice `.dat` results)
+(netlists and subcircuit results from `10_final_model.sh B`, or from `pipelines/05_use_shipped_results.sh` and `pipelines/45_spice_rerun.sh`)
 reproduced `released/va_verify_c1sk3sN.csv` exactly.
 
 VerilogAE results for the released file: DC grid against ADMS/ngspice 2.7e-10 (I_D) and 4.8e-9 (I_G); 20 000 random

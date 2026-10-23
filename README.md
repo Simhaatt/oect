@@ -58,6 +58,7 @@ If Zenodo is not reachable, download the files listed in `data/manifest.json` by
 ```bash
 bash pipelines/05_use_shipped_results.sh     # copies results/out to out/
 bash pipelines/06_fetch_predictions.sh       # stored predictions of every stage (release asset, 119 MB)
+bash pipelines/45_spice_rerun.sh             # ngspice runs of the shipped netlists (needs the ngspice package)
 bash pipelines/50_tables_figures.sh          # tables in out/*.csv, figures in out/paper_figs_v4/
 bash pipelines/40_d5.sh                      # D5 test: refits on one D5 channel (a few minutes)
 ```
