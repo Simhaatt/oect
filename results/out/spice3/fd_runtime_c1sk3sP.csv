@@ -1,0 +1,8 @@
+model,nodes,seconds
+"FD diffusion, N = 25",25,0.07565426826477051
+"FD diffusion, N = 50",50,0.1382768154144287
+"FD diffusion, N = 100",100,0.27965545654296875
+"FD diffusion, N = 200",200,0.5219252109527588
+"FD diffusion, N = 400",400,1.0724749565124512
+"compact C1s (K = 3), subcircuit",3,0.5910413265228271
+"compact C1s (K = 3), compiled Verilog-A (ADMS)",3,0.03637862205505371

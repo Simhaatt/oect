@@ -1,0 +1,21 @@
+device: cpu | torch 2.14.1+cu130
+DATA_DIR: /kaggle/input/oect-transients-dataset
+OUT_DIR : /home/claude/oect/run/out
+D1_Vd+0.01 steps: 168 min dt 5.0e-04 max dt 0.44
+D1bS6_Vd+0.1 steps: 528 min dt 2.0e-04 max dt 0.01
+14:24:20 d1Tk Compact closed-form sym (C1s) fold 0 seed 0 0.028s/ep
+14:24:38 d1Tk Compact closed-form sym K1 (C1s) fold 0 seed 0 0.031s/ep
+14:24:57 d1Tk Compact closed-form sym K2 (C1s) fold 0 seed 0 0.031s/ep
+14:25:15 d1Tk Compact closed-form sym K3 (C1s) fold 0 seed 0 0.030s/ep
+14:25:33 d1Tk Compact closed-form sym K5 (C1s) fold 0 seed 0 0.030s/ep
+14:25:51 d1Tk Compact closed-form sym (C1s) fold 1 seed 0 0.031s/ep
+14:26:10 d1Tk Compact closed-form sym K1 (C1s) fold 1 seed 0 0.031s/ep
+14:26:28 d1Tk Compact closed-form sym K2 (C1s) fold 1 seed 0 0.030s/ep
+14:26:48 d1Tk Compact closed-form sym K3 (C1s) fold 1 seed 0 0.033s/ep
+14:27:09 d1Tk Compact closed-form sym K5 (C1s) fold 1 seed 0 0.035s/ep
+14:27:29 d1Tk Compact closed-form sym (C1s) fold 2 seed 0 0.033s/ep
+14:27:44 d1Tk Compact closed-form sym K1 (C1s) fold 2 seed 0 0.026s/ep
+14:28:01 d1Tk Compact closed-form sym K2 (C1s) fold 2 seed 0 0.028s/ep
+14:28:21 d1Tk Compact closed-form sym K3 (C1s) fold 2 seed 0 0.033s/ep
+14:28:38 d1Tk Compact closed-form sym K5 (C1s) fold 2 seed 0 0.028s/ep
+14:28:38 d1Tk finished

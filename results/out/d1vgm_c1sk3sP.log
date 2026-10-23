@@ -1,0 +1,9 @@
+device: cpu | torch 2.14.1+cu130
+DATA_DIR: /kaggle/input/oect-transients-dataset
+OUT_DIR : /home/claude/oect/run/out
+D1_Vd+0.01 steps: 168 min dt 5.0e-04 max dt 0.44
+D1bS6_Vd+0.1 steps: 528 min dt 2.0e-04 max dt 0.01
+17:35:16 d1vgm_c1sk3sP Compact closed-form sym K3 symshare (C1s) fold 0 seed 0 0.071s/ep
+17:36:01 d1vgm_c1sk3sP Compact closed-form sym K3 symshare (C1s) fold 1 seed 0 0.075s/ep
+17:36:50 d1vgm_c1sk3sP Compact closed-form sym K3 symshare (C1s) fold 2 seed 0 0.082s/ep
+17:36:50 d1vgm_c1sk3sP finished

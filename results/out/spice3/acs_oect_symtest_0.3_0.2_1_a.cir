@@ -1,0 +1,12 @@
+* AC symmetry
+.include oect_symtest.lib
+Vg g 0 DC 0.3 
+Va a 0 DC 0.2 AC 1
+Vc c 0 DC -0.2
+X1 c g a oect_symtest
+.ac dec 10 1m 1k
+.control
+run
+wrdata acs_oect_symtest_0.3_0.2_1_a.dat i(Vg) i(Va) i(Vc)
+.endc
+.end

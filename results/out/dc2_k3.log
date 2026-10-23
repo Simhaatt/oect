@@ -1,0 +1,52 @@
+device: cpu | torch 2.14.1+cu130
+DATA_DIR: /kaggle/input/oect-transients-dataset
+OUT_DIR : /home/claude/oect/run/out
+D1_Vd+0.01 steps: 168 min dt 5.0e-04 max dt 0.44
+D1bS6_Vd+0.1 steps: 528 min dt 2.0e-04 max dt 0.01
+D1 Darbandy et al. (2025) fit all curves best 0.0529 median 0.0532
+D1 Darbandy et al. (2025) fit |Vd|=0.05 V, test 0.4 V best 0.0089 median 0.0283
+D1 Gonzalez et al. (2024) fit all curves best 0.1869 median 0.2070
+D1 Gonzalez et al. (2024) fit |Vd|=0.05 V, test 0.4 V best 0.0652 median 0.0797
+D1 C1s steady state (K=3) fit all curves best 0.0479 median 0.0480
+D1 C1s steady state (K=3) fit |Vd|=0.05 V, test 0.4 V best 0.0374 median 0.0378
+D3A Darbandy et al. (2025) fit all curves best 0.5606 median 2.0642
+D3A Darbandy et al. (2025) fit |Vd|=0.05,0.10 V, test 0.15,0.20 V best 0.5119 median 1.1274
+D3A Gonzalez et al. (2024) fit all curves best 0.8471 median 1.4322
+D3A Gonzalez et al. (2024) fit |Vd|=0.05,0.10 V, test 0.15,0.20 V best 0.6053 median 0.6746
+D3A C1s steady state (K=3) fit all curves best 0.0074 median 0.0238
+D3A C1s steady state (K=3) fit |Vd|=0.05,0.10 V, test 0.15,0.20 V best 0.0019 median 0.0158
+D3B Darbandy et al. (2025) fit all curves best 0.3459 median 2.8811
+D3B Darbandy et al. (2025) fit |Vd|=0.05,0.10 V, test 0.15,0.20 V best 1.0108 median 1.9428
+D3B Gonzalez et al. (2024) fit all curves best 1.6423 median 1.9479
+D3B Gonzalez et al. (2024) fit |Vd|=0.05,0.10 V, test 0.15,0.20 V best 0.6661 median 0.7560
+D3B C1s steady state (K=3) fit all curves best 0.0057 median 0.0079
+D3B C1s steady state (K=3) fit |Vd|=0.05,0.10 V, test 0.15,0.20 V best 0.0006 median 0.0050
+                                                                                R2  NRMSE_pct
+dataset model                  split                                  role                   
+D1      C1s steady state (K=3) fit all curves                         train  0.988      2.989
+                               fit |Vd|=0.05 V, test 0.4 V            test   0.989      3.144
+                                                                      train  0.981      4.115
+        Darbandy et al. (2025) fit all curves                         train  0.986      3.166
+                               fit |Vd|=0.05 V, test 0.4 V            test  -1.186     32.568
+                                                                      train  0.995      1.997
+        Gonzalez et al. (2024) fit all curves                         train  0.952      6.311
+                               fit |Vd|=0.05 V, test 0.4 V            test   0.332     20.605
+                                                                      train  0.967      5.421
+D3A     C1s steady state (K=3) fit all curves                         train  0.998      1.278
+                               fit |Vd|=0.05,0.10 V, test 0.15,0.20 V test   0.997      1.655
+                                                                      train  0.999      0.964
+        Darbandy et al. (2025) fit all curves                         train  0.855     11.392
+                               fit |Vd|=0.05,0.10 V, test 0.15,0.20 V test   0.512     21.135
+                                                                      train  0.735     15.814
+        Gonzalez et al. (2024) fit all curves                         train  0.781     14.299
+                               fit |Vd|=0.05,0.10 V, test 0.15,0.20 V test   0.653     17.875
+                                                                      train  0.687     17.209
+D3B     C1s steady state (K=3) fit all curves                         train  0.999      1.115
+                               fit |Vd|=0.05,0.10 V, test 0.15,0.20 V test   0.997      1.489
+                                                                      train  1.000      0.528
+        Darbandy et al. (2025) fit all curves                         train  0.910      8.604
+                               fit |Vd|=0.05,0.10 V, test 0.15,0.20 V test  -2.083     52.448
+                                                                      train  0.477     22.389
+        Gonzalez et al. (2024) fit all curves                         train  0.575     19.851
+                               fit |Vd|=0.05,0.10 V, test 0.15,0.20 V test   0.330     25.255
+                                                                      train  0.655     18.136

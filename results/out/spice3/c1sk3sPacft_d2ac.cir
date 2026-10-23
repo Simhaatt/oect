@@ -1,0 +1,11 @@
+* c1sk3sPacft D2 AC
+.include oect_c1sk3sPacft_d2.lib
+Vg g 0 DC 0.4 AC 1
+Vd d 0 DC 0.0102
+X1 d g 0 oect_c1sk3sPacft_d2
+.ac lin 1 10 10
+.control
+run
+wrdata c1sk3sPacft_d2ac.dat i(Vd) i(Vg)
+.endc
+.end

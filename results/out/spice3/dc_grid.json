@@ -1,0 +1,10 @@
+{
+ "c1sk3sN": {
+  "model": "c1sk3sN",
+  "points_expected": 5525,
+  "points_returned": 5525,
+  "finite": 5525,
+  "warnings": 0,
+  "seconds": 3.3576135635375977
+ }
+}

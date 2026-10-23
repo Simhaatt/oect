@@ -1,0 +1,51 @@
+device: cpu | torch 2.14.1+cu130
+DATA_DIR: /kaggle/input/oect-transients-dataset
+OUT_DIR : /home/claude/oect/run/out
+D1_Vd+0.01 steps: 168 min dt 5.0e-04 max dt 0.44
+D1bS6_Vd+0.1 steps: 528 min dt 2.0e-04 max dt 0.01
+17:18:09 p3rate Bernards-hybrid KAN 4b (v4) C 0 0.972s/ep
+17:24:04 p3rate HybridODE-KAN 4b Veff (v3) C 0 0.885s/ep
+17:27:59 p3rate HybridODE-KAN 4-branch (var.) C 0 0.587s/ep
+17:28:53 p3rate HybridODE-MLP 4b Veff (v3) C 0 0.133s/ep
+17:29:06 p3rate Compact closed-form 4b Veff (C1) C 0 0.034s/ep
+17:29:20 p3rate Compact Bernards 4b (C2) C 0 0.035s/ep
+17:29:32 p3rate Diffusion-type (B7) C 0 0.030s/ep
+17:29:44 p3rate Bernards-type (B1) C 0 0.030s/ep
+17:30:07 p3rate GRU (B4) C 0 0.058s/ep
+device: cpu | torch 2.14.1+cu130
+DATA_DIR: /kaggle/input/oect-transients-dataset
+OUT_DIR : /home/claude/oect/run/out
+D1_Vd+0.01 steps: 168 min dt 5.0e-04 max dt 0.44
+D1bS6_Vd+0.1 steps: 528 min dt 2.0e-04 max dt 0.01
+17:37:05 p3rate Bernards-hybrid KAN 4b (v4) C 0 0.831s/ep
+17:37:26 p3rate Compact Bernards 4b (C2) C 0 0.054s/ep
+17:44:29 p3rate Bernards-hybrid KAN 4b (v4) D 0 1.055s/ep
+17:51:49 p3rate HybridODE-KAN 4b Veff (v3) D 0 1.098s/ep
+device: cpu | torch 2.14.1+cu130
+DATA_DIR: /kaggle/input/oect-transients-dataset
+OUT_DIR : /home/claude/oect/run/out
+D1_Vd+0.01 steps: 168 min dt 5.0e-04 max dt 0.44
+D1bS6_Vd+0.1 steps: 528 min dt 2.0e-04 max dt 0.01
+18:05:01 p3rate Bernards-hybrid KAN 4b (v4) C 0 0.828s/ep
+18:05:23 p3rate Compact Bernards 4b (C2) C 0 0.055s/ep
+18:05:46 p3rate Compact Bernards 4b no-DL (C2n) C 0 0.057s/ep
+18:13:11 p3rate Bernards-hybrid KAN 4b (v4) D 0 1.112s/ep
+18:20:50 p3rate HybridODE-KAN 4-branch (var.) D 0 1.145s/ep
+18:22:34 p3rate HybridODE-MLP 4b Veff (v3) D 0 0.259s/ep
+18:23:02 p3rate Compact closed-form 4b Veff (C1) D 0 0.071s/ep
+18:23:31 p3rate Compact Bernards 4b (C2) D 0 0.073s/ep
+18:24:01 p3rate Diffusion-type (B7) D 0 0.074s/ep
+18:24:25 p3rate Bernards-type (B1) D 0 0.060s/ep
+18:25:12 p3rate GRU (B4) D 0 0.119s/ep
+18:25:39 p3rate Compact Bernards 4b no-DL (C2n) D 0 0.066s/ep
+18:31:55 p3rate Bernards-hybrid KAN 4b (v4) C 1 0.939s/ep
+18:37:44 p3rate HybridODE-KAN 4b Veff (v3) C 1 0.870s/ep
+18:44:04 p3rate HybridODE-KAN 4-branch (var.) C 1 0.948s/ep
+18:45:33 p3rate HybridODE-MLP 4b Veff (v3) C 1 0.224s/ep
+18:46:08 p3rate GRU (B4) C 1 0.086s/ep
+18:53:49 p3rate Bernards-hybrid KAN 4b (v4) D 1 1.151s/ep
+19:01:04 p3rate HybridODE-KAN 4b Veff (v3) D 1 1.087s/ep
+19:08:15 p3rate HybridODE-KAN 4-branch (var.) D 1 1.075s/ep
+19:09:50 p3rate HybridODE-MLP 4b Veff (v3) D 1 0.237s/ep
+19:10:34 p3rate GRU (B4) D 1 0.110s/ep
+19:10:34 p3rate finished

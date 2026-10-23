@@ -1,0 +1,202 @@
+metric,ref,other,n,ref_better,mean_diff,ci_lo,ci_hi,p_wilcoxon,p_sign
+NRMSE_timew_id,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN (main) | no anchor,6,6,38.18821406018129,17.57781559918445,60.86952423541244,0.03125,0.03125
+NRMSE_timew_id,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-MLP (abl.) | no anchor,6,5,24.783359777278402,8.651870408486195,41.14308127338419,0.0625,0.21875
+NRMSE_timew_id,Bernards-hybrid KAN 4b (v4) | anchor,Bernards-type (B1) | no anchor,6,5,38.94158925937057,16.333626551983624,62.947523899377366,0.0625,0.21875
+NRMSE_timew_id,Bernards-hybrid KAN 4b (v4) | anchor,Bisquert-type (B2) | no anchor,6,6,58.33849457893417,26.589939836648067,91.30894459673938,0.03125,0.03125
+NRMSE_timew_id,Bernards-hybrid KAN 4b (v4) | anchor,GRU (B4) | no anchor,6,6,102.63888260918208,53.78722306286494,146.14230077278742,0.03125,0.03125
+NRMSE_timew_id,Bernards-hybrid KAN 4b (v4) | anchor,Bounded KAN-GRU (B5) | no anchor,6,6,98.9442586478818,55.87284149657567,145.151306487945,0.03125,0.03125
+NRMSE_timew_id,Bernards-hybrid KAN 4b (v4) | anchor,Latent ODE (B6) | no anchor,6,6,154.9497981023185,75.89831073838538,240.31996610793172,0.03125,0.03125
+NRMSE_timew_id,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN 4b Veff (v2) | no anchor,6,6,48.504323345946126,23.807378941208942,73.9830273015395,0.03125,0.03125
+NRMSE_timew_id,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-MLP 4b Veff (v2) | no anchor,6,5,24.79812308412008,9.536437294364738,41.74226404897571,0.0625,0.21875
+NRMSE_timew_id,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN 4b Veff (v3) | no anchor,6,6,31.26538847741926,12.304789957315469,51.48115646337248,0.03125,0.03125
+NRMSE_timew_id,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN 4b Veff+Vd (v3) | no anchor,6,5,25.377001266477365,9.808947902281568,40.946587885046696,0.0625,0.21875
+NRMSE_timew_id,Bernards-hybrid KAN 4b (v4) | anchor,Diffusion-type (B7) | no anchor,6,5,10.924488355635459,2.1704733763306,20.671731386201106,0.15625,0.21875
+NRMSE_timew_id,Bernards-hybrid KAN 4b (v4) | anchor,Compact closed-form 4b Veff (C1) | no anchor,6,5,32.85272819938304,13.367246832313443,53.536748203439736,0.0625,0.21875
+NRMSE_timew_id,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN 4-branch (var.) | no anchor,6,6,33.13114963495246,13.50945842785528,53.432539178605225,0.03125,0.03125
+NRMSE_timew_id,Bernards-hybrid KAN 4b (v4) | anchor,Bernards-hybrid KAN 4b (v4) | no anchor,6,5,15.728323805163276,3.9040958364562908,31.30237864522246,0.0625,0.21875
+NRMSE_timew_id,Bernards-hybrid KAN 4b (v4) | anchor,Compact Bernards 4b (C2) | no anchor,6,5,30.668518593048116,12.45754421278391,51.2320068074496,0.0625,0.21875
+NRMSE_timew_id,Bernards-hybrid KAN 4b (v4) | anchor,Compact Bernards 4b fixed-rate (C2f) | no anchor,6,5,31.52208453794674,12.031433161450188,53.11682364602766,0.0625,0.21875
+NRMSE_timew_id,Bernards-hybrid KAN 4b (v4) | anchor,Bernards-hybrid KAN 4b fixed-rate (v4f) | no anchor,6,5,21.52596977610882,4.660251592225681,41.96486334680035,0.09375,0.21875
+NRMSE_timew_id,Bernards-hybrid KAN 4b (v4) | anchor,Bernards-hybrid KAN 4b no-DL (v4n) | no anchor,6,5,17.896172778431836,3.8612379956588385,34.72608502952844,0.0625,0.21875
+NRMSE_timew_id,Bernards-hybrid KAN 4b (v4) | anchor,Compact Bernards 4b no-DL (C2n) | no anchor,6,5,27.019090893213725,10.144221992005688,44.650721269036886,0.0625,0.21875
+NRMSE_timew_id,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN 4b Veff (v3) | anchor,6,6,31.07466595176626,15.474046454585475,48.67599124608645,0.03125,0.03125
+NRMSE_timew_id,Bernards-hybrid KAN 4b (v4) | anchor,Compact closed-form 4b Veff (C1) | anchor,6,5,16.139178104449087,3.5333239020597644,31.56357937310911,0.0625,0.21875
+NRMSE_timew_id,Bernards-hybrid KAN 4b (v4) | anchor,Diffusion-type (B7) | anchor,6,5,1.9565334930518443,-1.178387571972431,4.331275038889299,0.3125,0.21875
+NRMSE_timew_id,Bernards-hybrid KAN 4b (v4) | anchor,Bernards-type (B1) | anchor,6,5,33.35604998252928,13.404186428340182,55.17281772868964,0.0625,0.21875
+NRMSE_timew_id,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-MLP 4b Veff (v3) | anchor,6,3,3.183064065452422,-0.2120748987317591,7.9746776001428,0.4375,1.0
+NRMSE_timew_id,Bernards-hybrid KAN 4b (v4) | anchor,GRU (B4) | anchor,6,3,3.7027244670747925,-2.8481081625782347,9.889796763872871,0.5625,1.0
+NRMSE_timew_id,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN 4b Veff+Vd (v3) | anchor,6,4,1.600773518225549,-2.8043096089167228,5.5392130545162575,0.4375,0.6875
+NRMSE_timew_id,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN 4-branch (var.) | anchor,6,6,8.507162292862587,4.483408976020329,12.746635067275166,0.03125,0.03125
+NRMSE_timew_id,Bernards-hybrid KAN 4b (v4) | anchor,Compact Bernards 4b (C2) | anchor,6,5,11.074915515252819,1.5091093050193163,24.195567960194637,0.09375,0.21875
+NRMSE_timew_id,Bernards-hybrid KAN 4b (v4) | anchor,Compact Bernards 4b fixed-rate (C2f) | anchor,6,5,21.500264464708152,6.952454870540341,39.42031256424695,0.0625,0.21875
+NRMSE_timew_id,Bernards-hybrid KAN 4b (v4) | anchor,Bernards-hybrid KAN 4b fixed-rate (v4f) | anchor,6,5,7.971044109372445,0.212142138290484,18.499809184551182,0.15625,0.21875
+NRMSE_timew_id,Bernards-hybrid KAN 4b (v4) | anchor,Bernards-hybrid KAN 4b no-DL (v4n) | anchor,6,2,-0.20757621394423845,-3.4942942324451836,2.8064466429524195,0.84375,0.6875
+NRMSE_timew_id,Bernards-hybrid KAN 4b (v4) | anchor,Compact Bernards 4b no-DL (C2n) | anchor,6,4,1.494745896818503,-3.0966867447814277,6.338029654945536,0.6875,0.6875
+NRMSE_pct_id,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN (main) | no anchor,6,6,51.79269331521615,18.818692629155457,95.37921037590951,0.03125,0.03125
+NRMSE_pct_id,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-MLP (abl.) | no anchor,6,4,13.081871551664454,-14.467340439909648,38.839696909724445,0.3125,0.6875
+NRMSE_pct_id,Bernards-hybrid KAN 4b (v4) | anchor,Bernards-type (B1) | no anchor,6,4,36.610470261157246,-5.683049587391764,81.73366125064119,0.3125,0.6875
+NRMSE_pct_id,Bernards-hybrid KAN 4b (v4) | anchor,Bisquert-type (B2) | no anchor,6,4,74.4079251338809,9.71390728412335,142.3192297887911,0.15625,0.6875
+NRMSE_pct_id,Bernards-hybrid KAN 4b (v4) | anchor,GRU (B4) | no anchor,6,6,198.070871604266,106.98672180437804,299.62282077643835,0.03125,0.03125
+NRMSE_pct_id,Bernards-hybrid KAN 4b (v4) | anchor,Bounded KAN-GRU (B5) | no anchor,6,6,164.71721729662966,83.32719548920004,280.6918242119449,0.03125,0.03125
+NRMSE_pct_id,Bernards-hybrid KAN 4b (v4) | anchor,Latent ODE (B6) | no anchor,6,6,240.75693427368583,97.85669372086402,437.0404879965519,0.03125,0.03125
+NRMSE_pct_id,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN 4b Veff (v2) | no anchor,6,6,70.19473674236583,27.969971159731827,121.48336240947997,0.03125,0.03125
+NRMSE_pct_id,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-MLP 4b Veff (v2) | no anchor,6,4,20.203659896579797,-4.539911997626389,47.12644188495483,0.3125,0.6875
+NRMSE_pct_id,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN 4b Veff (v3) | no anchor,6,6,36.27513047592951,11.29358548296861,63.71295868243862,0.03125,0.03125
+NRMSE_pct_id,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN 4b Veff+Vd (v3) | no anchor,6,6,35.972200164926775,13.360329634093091,62.848129027829906,0.03125,0.03125
+NRMSE_pct_id,Bernards-hybrid KAN 4b (v4) | anchor,Diffusion-type (B7) | no anchor,6,2,-1.7983683663477545,-16.484649722857664,15.734266200018661,0.6875,0.6875
+NRMSE_pct_id,Bernards-hybrid KAN 4b (v4) | anchor,Compact closed-form 4b Veff (C1) | no anchor,6,4,31.80646166842344,2.256216769849186,61.3567065669977,0.15625,0.6875
+NRMSE_pct_id,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN 4-branch (var.) | no anchor,6,4,32.907192725861314,1.4209255433495143,64.5585993692742,0.3125,0.6875
+NRMSE_pct_id,Bernards-hybrid KAN 4b (v4) | anchor,Bernards-hybrid KAN 4b (v4) | no anchor,6,4,6.965572209254717,-8.920285709702485,21.632880717737976,0.4375,0.6875
+NRMSE_pct_id,Bernards-hybrid KAN 4b (v4) | anchor,Compact Bernards 4b (C2) | no anchor,6,4,26.762763802237092,-4.989725047195834,59.446514553403425,0.3125,0.6875
+NRMSE_pct_id,Bernards-hybrid KAN 4b (v4) | anchor,Compact Bernards 4b fixed-rate (C2f) | no anchor,6,4,26.81940753396725,-6.840974381597213,60.48980401640358,0.3125,0.6875
+NRMSE_pct_id,Bernards-hybrid KAN 4b (v4) | anchor,Bernards-hybrid KAN 4b fixed-rate (v4f) | no anchor,6,4,12.770203918971879,-10.174431659689212,35.81720653420886,0.4375,0.6875
+NRMSE_pct_id,Bernards-hybrid KAN 4b (v4) | anchor,Bernards-hybrid KAN 4b no-DL (v4n) | no anchor,6,4,11.105482440212654,-3.0920294654228715,24.949314993614408,0.21875,0.6875
+NRMSE_pct_id,Bernards-hybrid KAN 4b (v4) | anchor,Compact Bernards 4b no-DL (C2n) | no anchor,6,4,20.880252872843943,-8.127869873540972,49.57409121319932,0.3125,0.6875
+NRMSE_pct_id,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN 4b Veff (v3) | anchor,6,6,67.92476170207992,29.31534329904402,118.02170729717848,0.03125,0.03125
+NRMSE_pct_id,Bernards-hybrid KAN 4b (v4) | anchor,Compact closed-form 4b Veff (C1) | anchor,6,5,19.37697938482151,7.467241442239356,31.36023169381764,0.0625,0.21875
+NRMSE_pct_id,Bernards-hybrid KAN 4b (v4) | anchor,Diffusion-type (B7) | anchor,6,4,7.498930520099389,-5.6389847084617655,22.921133947343993,0.5625,0.6875
+NRMSE_pct_id,Bernards-hybrid KAN 4b (v4) | anchor,Bernards-type (B1) | anchor,6,4,30.12821483766112,-8.075005851950914,68.59544632168162,0.3125,0.6875
+NRMSE_pct_id,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-MLP 4b Veff (v3) | anchor,6,6,24.85021650894697,7.441760528590834,46.80546505581869,0.03125,0.03125
+NRMSE_pct_id,Bernards-hybrid KAN 4b (v4) | anchor,GRU (B4) | anchor,6,4,15.645124351413436,-2.594532634379243,37.622671591920756,0.3125,0.6875
+NRMSE_pct_id,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN 4b Veff+Vd (v3) | anchor,6,5,67.4958419549323,31.639791011623146,106.56209564215182,0.0625,0.21875
+NRMSE_pct_id,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN 4-branch (var.) | anchor,6,6,83.03177706387022,44.54559850158017,124.03927162943027,0.03125,0.03125
+NRMSE_pct_id,Bernards-hybrid KAN 4b (v4) | anchor,Compact Bernards 4b (C2) | anchor,6,4,9.48353525343649,-2.2541593928587598,22.01938273621685,0.21875,0.6875
+NRMSE_pct_id,Bernards-hybrid KAN 4b (v4) | anchor,Compact Bernards 4b fixed-rate (C2f) | anchor,6,4,18.638131601614862,-2.2613479528739155,40.37532879790279,0.3125,0.6875
+NRMSE_pct_id,Bernards-hybrid KAN 4b (v4) | anchor,Bernards-hybrid KAN 4b fixed-rate (v4f) | anchor,6,4,-0.14589077226480582,-7.813253304737351,6.761176355893679,1.0,0.6875
+NRMSE_pct_id,Bernards-hybrid KAN 4b (v4) | anchor,Bernards-hybrid KAN 4b no-DL (v4n) | anchor,6,3,-0.22480739354046028,-2.5513404275640403,1.8839524767920264,1.0,1.0
+NRMSE_pct_id,Bernards-hybrid KAN 4b (v4) | anchor,Compact Bernards 4b no-DL (C2n) | anchor,6,1,-4.098800488617477,-7.640124530900695,0.08151518588660404,0.15625,0.21875
+charge_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN (main) | no anchor,6,6,75.33123550272809,73.26489159351298,77.80588613524169,0.03125,0.03125
+charge_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-MLP (abl.) | no anchor,6,5,15.146753523541754,1.7655122971990789,35.32786273932031,0.09375,0.21875
+charge_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Bernards-type (B1) | no anchor,6,6,53.39488222204263,40.84624658087901,60.695090539187085,0.03125,0.03125
+charge_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Bisquert-type (B2) | no anchor,6,6,73.5135809042793,61.75504771765028,80.26975115005474,0.03125,0.03125
+charge_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,GRU (B4) | no anchor,6,6,190.07812031215738,112.4344566593907,236.97209188661736,0.03125,0.03125
+charge_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Bounded KAN-GRU (B5) | no anchor,6,5,62.96655636350672,30.535450379677062,84.21402894346012,0.0625,0.21875
+charge_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Latent ODE (B6) | no anchor,6,6,23.47793232810037,18.74695208217516,29.10029277485081,0.03125,0.03125
+charge_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN 4b Veff (v2) | no anchor,6,6,130.3177193041825,104.08854744011906,146.8698596174252,0.03125,0.03125
+charge_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-MLP 4b Veff (v2) | no anchor,6,5,45.7824525565338,21.55963700332394,64.59323446375177,0.0625,0.21875
+charge_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN 4b Veff (v3) | no anchor,6,6,110.25807093723078,82.10415494376677,133.4046400248944,0.03125,0.03125
+charge_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN 4b Veff+Vd (v3) | no anchor,6,6,55.30828867638673,47.65034921103571,62.34387774902742,0.03125,0.03125
+charge_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Diffusion-type (B7) | no anchor,6,6,54.35522293210949,44.25052300891266,64.36558155000343,0.03125,0.03125
+charge_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Compact closed-form 4b Veff (C1) | no anchor,6,6,26.972787157958255,19.009175168613297,36.88454347357793,0.03125,0.03125
+charge_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN 4-branch (var.) | no anchor,6,6,60.007319421966486,46.949180801868465,77.72722425306337,0.03125,0.03125
+charge_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Bernards-hybrid KAN 4b (v4) | no anchor,6,0,-11.368787317469206,-19.55881138479229,-6.152461846696574,0.03125,0.03125
+charge_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Compact Bernards 4b (C2) | no anchor,6,6,26.47209186706205,18.25764323201025,32.48728561351407,0.03125,0.03125
+charge_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Compact Bernards 4b fixed-rate (C2f) | no anchor,6,6,26.267118269469176,18.20406012662961,32.00864355888641,0.03125,0.03125
+charge_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Bernards-hybrid KAN 4b fixed-rate (v4f) | no anchor,6,3,-1.1355358494133778,-7.901450250865697,4.100293011983793,1.0,1.0
+charge_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Bernards-hybrid KAN 4b no-DL (v4n) | no anchor,6,3,3.0182514244276013,-2.3374577261029055,10.40036206724658,0.84375,1.0
+charge_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Compact Bernards 4b no-DL (C2n) | no anchor,6,6,16.12853001826458,10.031906262518165,21.28619750958463,0.03125,0.03125
+charge_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN 4b Veff (v3) | anchor,6,5,70.41104724596407,41.01920548471355,88.19660392033022,0.0625,0.21875
+charge_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Compact closed-form 4b Veff (C1) | anchor,6,5,22.578359706037887,7.914035675757199,35.20707691708231,0.0625,0.21875
+charge_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Diffusion-type (B7) | anchor,6,5,103.08594573271434,48.55883784505996,155.35876786747136,0.0625,0.21875
+charge_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Bernards-type (B1) | anchor,6,6,52.94076025553233,40.38123287364299,60.25769951644665,0.03125,0.03125
+charge_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-MLP 4b Veff (v3) | anchor,6,6,50.16352138944746,31.050403611524814,62.2949448058294,0.03125,0.03125
+charge_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,GRU (B4) | anchor,6,6,184.25667260409864,117.13043687570185,226.88341098625526,0.03125,0.03125
+charge_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN 4b Veff+Vd (v3) | anchor,6,5,16.427125675634695,6.828096726518079,23.774636235897557,0.0625,0.21875
+charge_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN 4-branch (var.) | anchor,6,6,159.978172966717,105.16129592990404,194.55744153376932,0.03125,0.03125
+charge_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Compact Bernards 4b (C2) | anchor,6,2,-2.233456388956744,-18.728196477545016,13.682521801156312,0.5625,0.6875
+charge_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Compact Bernards 4b fixed-rate (C2f) | anchor,6,5,6.172252510696423,-2.4488108203408046,12.105779947379,0.3125,0.21875
+charge_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Bernards-hybrid KAN 4b fixed-rate (v4f) | anchor,6,3,-2.2541635076865996,-11.850161105075948,4.149025157144827,0.84375,1.0
+charge_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Bernards-hybrid KAN 4b no-DL (v4n) | anchor,6,5,32.96567726612768,9.937254458600572,46.123405427588914,0.0625,0.21875
+charge_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Compact Bernards 4b no-DL (C2n) | anchor,6,5,40.72150067869035,16.31123579153197,60.98381866255215,0.0625,0.21875
+end_level_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN (main) | no anchor,6,6,40.93999590363554,17.907583578970492,66.76498510796402,0.03125,0.03125
+end_level_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-MLP (abl.) | no anchor,6,5,27.73999209776366,9.979791606202078,46.64669712285495,0.0625,0.21875
+end_level_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Bernards-type (B1) | no anchor,6,5,42.79425785301447,18.648112442385372,69.39255967132736,0.0625,0.21875
+end_level_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Bisquert-type (B2) | no anchor,6,6,62.292255651739715,29.427894002539876,98.29318741037302,0.03125,0.03125
+end_level_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,GRU (B4) | no anchor,6,5,96.98244822887087,49.30633742997614,138.86058091458906,0.0625,0.21875
+end_level_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Bounded KAN-GRU (B5) | no anchor,6,6,100.35392468525048,55.93765354978529,148.55515614009312,0.03125,0.03125
+end_level_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Latent ODE (B6) | no anchor,6,6,158.20947180848336,76.9104707102201,245.33056059614378,0.03125,0.03125
+end_level_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN 4b Veff (v2) | no anchor,6,6,50.83461030938188,23.600265050119148,78.99217985633301,0.03125,0.03125
+end_level_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-MLP 4b Veff (v2) | no anchor,6,5,27.125385924015642,9.60259498076584,47.42532263999417,0.0625,0.21875
+end_level_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN 4b Veff (v3) | no anchor,6,6,33.01237118069095,12.660446211098133,54.34128543231944,0.03125,0.03125
+end_level_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN 4b Veff+Vd (v3) | no anchor,6,5,27.388692969831396,10.40976903339976,44.72890858354925,0.0625,0.21875
+end_level_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Diffusion-type (B7) | no anchor,6,5,12.598158685512772,3.090402339141793,23.314449115829493,0.09375,0.21875
+end_level_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Compact closed-form 4b Veff (C1) | no anchor,6,5,35.068576260375856,14.302457308398923,58.04486621369102,0.0625,0.21875
+end_level_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN 4-branch (var.) | no anchor,6,5,35.46028618615022,14.201134463185674,57.8427488044725,0.0625,0.21875
+end_level_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Bernards-hybrid KAN 4b (v4) | no anchor,6,5,17.534087076565537,2.870428046285937,37.37638974056768,0.0625,0.21875
+end_level_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Compact Bernards 4b (C2) | no anchor,6,5,33.37705892810926,13.58008530811926,56.710243167002496,0.0625,0.21875
+end_level_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Compact Bernards 4b fixed-rate (C2f) | no anchor,6,5,34.5281247063127,13.489587120651466,58.74357021824383,0.0625,0.21875
+end_level_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Bernards-hybrid KAN 4b fixed-rate (v4f) | no anchor,6,5,23.7047430425603,5.084472305504236,45.74093381198818,0.09375,0.21875
+end_level_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Bernards-hybrid KAN 4b no-DL (v4n) | no anchor,6,5,19.552304843718478,2.844807685159745,39.77468873555513,0.09375,0.21875
+end_level_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Compact Bernards 4b no-DL (C2n) | no anchor,6,5,29.822911031403567,10.804696717680288,50.300735861272194,0.0625,0.21875
+end_level_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN 4b Veff (v3) | anchor,6,6,31.059287409573248,12.958880419327912,51.276402892702656,0.03125,0.03125
+end_level_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Compact closed-form 4b Veff (C1) | anchor,6,4,12.166669722970354,-0.21710456449788781,27.769736675245568,0.21875,0.6875
+end_level_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Diffusion-type (B7) | anchor,6,4,0.12748441076120898,-4.575129784117409,3.775540692025021,0.6875,0.6875
+end_level_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Bernards-type (B1) | anchor,6,5,36.70965126072535,14.439035364326296,61.56302384859901,0.0625,0.21875
+end_level_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-MLP 4b Veff (v3) | anchor,6,3,1.219227648880356,-4.530304400825346,8.494137448587898,1.0,1.0
+end_level_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,GRU (B4) | anchor,6,3,-3.068929769959451,-9.114044346970356,1.0513133973949054,0.6875,1.0
+end_level_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN 4b Veff+Vd (v3) | anchor,6,2,-1.7017335134004208,-7.683485764559767,3.4179739554571396,0.4375,0.6875
+end_level_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN 4-branch (var.) | anchor,6,2,1.1798405043443332,-2.2312200619479294,6.326198169064855,0.84375,0.6875
+end_level_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Compact Bernards 4b (C2) | anchor,6,4,9.116082505768933,-1.8814387428257182,24.274036782376857,0.3125,0.6875
+end_level_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Compact Bernards 4b fixed-rate (C2f) | anchor,6,5,21.86178243164964,6.064946980218745,42.10241627507737,0.0625,0.21875
+end_level_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Bernards-hybrid KAN 4b fixed-rate (v4f) | anchor,6,5,7.269664406180833,-0.6056240992825169,19.242276542819035,0.21875,0.21875
+end_level_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Bernards-hybrid KAN 4b no-DL (v4n) | anchor,6,2,-2.363390184809355,-7.947582126408919,2.0089251818263434,0.5625,0.6875
+end_level_err_pct,Bernards-hybrid KAN 4b (v4) | anchor,Compact Bernards 4b no-DL (C2n) | anchor,6,3,-0.1920393201659941,-5.857001328256033,5.876996137039227,0.84375,1.0
+NRMSE_timew_ig,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN (main) | no anchor,6,6,30.32862658640345,25.922808279716605,33.62779134441801,0.03125,0.03125
+NRMSE_timew_ig,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-MLP (abl.) | no anchor,6,5,1.4172217140052348,-2.59891520653837,5.324733257631568,0.3125,0.21875
+NRMSE_timew_ig,Bernards-hybrid KAN 4b (v4) | anchor,Bernards-type (B1) | no anchor,6,6,20.584870943506257,17.074503360968325,23.176662949460738,0.03125,0.03125
+NRMSE_timew_ig,Bernards-hybrid KAN 4b (v4) | anchor,Bisquert-type (B2) | no anchor,6,0,-11.257938194863243,-16.65303821402277,-6.2329062174179475,0.03125,0.03125
+NRMSE_timew_ig,Bernards-hybrid KAN 4b (v4) | anchor,GRU (B4) | no anchor,6,1,-1.5819777538046218,-4.3700570423925145,2.121960693231096,0.4375,0.21875
+NRMSE_timew_ig,Bernards-hybrid KAN 4b (v4) | anchor,Bounded KAN-GRU (B5) | no anchor,6,1,-4.934980819642632,-8.308987044121203,-2.1592018443287055,0.0625,0.21875
+NRMSE_timew_ig,Bernards-hybrid KAN 4b (v4) | anchor,Latent ODE (B6) | no anchor,6,6,26.423706402651817,21.82075097657908,30.152162255841247,0.03125,0.03125
+NRMSE_timew_ig,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN 4b Veff (v2) | no anchor,6,1,-3.1204283058630646,-6.0873744544185655,-0.7808091605889308,0.0625,0.21875
+NRMSE_timew_ig,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-MLP 4b Veff (v2) | no anchor,6,0,-13.253926644433799,-16.248604998656255,-10.364531698991774,0.03125,0.03125
+NRMSE_timew_ig,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN 4b Veff (v3) | no anchor,6,1,-6.6250311254371335,-10.43785947574053,-2.9395134423345852,0.0625,0.21875
+NRMSE_timew_ig,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN 4b Veff+Vd (v3) | no anchor,6,6,31.95341164977383,28.068109125715637,34.841966787296464,0.03125,0.03125
+NRMSE_timew_ig,Bernards-hybrid KAN 4b (v4) | anchor,Diffusion-type (B7) | no anchor,6,0,-9.44953456497346,-10.647821221590897,-7.64497944229111,0.03125,0.03125
+NRMSE_timew_ig,Bernards-hybrid KAN 4b (v4) | anchor,Compact closed-form 4b Veff (C1) | no anchor,6,0,-9.080744348512967,-13.157447741232842,-5.3850311821097305,0.03125,0.03125
+NRMSE_timew_ig,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN 4-branch (var.) | no anchor,6,6,44.74508148532511,42.790458556519354,46.641965006640476,0.03125,0.03125
+NRMSE_timew_ig,Bernards-hybrid KAN 4b (v4) | anchor,Bernards-hybrid KAN 4b (v4) | no anchor,6,0,-12.652814695142894,-14.84352971938568,-10.502350267083896,0.03125,0.03125
+NRMSE_timew_ig,Bernards-hybrid KAN 4b (v4) | anchor,Compact Bernards 4b (C2) | no anchor,6,1,-2.5119249480510977,-4.140013852482622,-0.6779621345867414,0.0625,0.21875
+NRMSE_timew_ig,Bernards-hybrid KAN 4b (v4) | anchor,Compact Bernards 4b fixed-rate (C2f) | no anchor,6,1,-4.466931631352053,-5.89788948293441,-2.404524734646334,0.0625,0.21875
+NRMSE_timew_ig,Bernards-hybrid KAN 4b (v4) | anchor,Bernards-hybrid KAN 4b fixed-rate (v4f) | no anchor,6,0,-7.679048693964987,-8.366262255614037,-6.709160096668033,0.03125,0.03125
+NRMSE_timew_ig,Bernards-hybrid KAN 4b (v4) | anchor,Bernards-hybrid KAN 4b no-DL (v4n) | no anchor,6,0,-7.101351661625,-7.739140431733166,-6.661061773513064,0.03125,0.03125
+NRMSE_timew_ig,Bernards-hybrid KAN 4b (v4) | anchor,Compact Bernards 4b no-DL (C2n) | no anchor,6,0,-14.696426878553071,-18.61617848677714,-10.670768274627433,0.03125,0.03125
+NRMSE_timew_ig,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN 4b Veff (v3) | anchor,6,6,57.338888645124115,48.37182290006004,64.44852204181893,0.03125,0.03125
+NRMSE_timew_ig,Bernards-hybrid KAN 4b (v4) | anchor,Compact closed-form 4b Veff (C1) | anchor,6,5,0.01149527697719499,-1.05169200536212,0.6878880260764694,0.4375,0.21875
+NRMSE_timew_ig,Bernards-hybrid KAN 4b (v4) | anchor,Diffusion-type (B7) | anchor,6,0,-10.114521311535723,-13.607542091858546,-7.823167292093044,0.03125,0.03125
+NRMSE_timew_ig,Bernards-hybrid KAN 4b (v4) | anchor,Bernards-type (B1) | anchor,6,3,-0.8581985528718356,-5.17212305245425,2.8617081062180936,0.6875,1.0
+NRMSE_timew_ig,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-MLP 4b Veff (v3) | anchor,6,0,-3.473725390765411,-4.19056316768562,-2.9549969317626803,0.03125,0.03125
+NRMSE_timew_ig,Bernards-hybrid KAN 4b (v4) | anchor,GRU (B4) | anchor,6,6,14.40381829777307,8.08976828183808,20.863301572275713,0.03125,0.03125
+NRMSE_timew_ig,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN 4b Veff+Vd (v3) | anchor,6,6,46.39910987340233,43.464531751312514,49.027939374460054,0.03125,0.03125
+NRMSE_timew_ig,Bernards-hybrid KAN 4b (v4) | anchor,HybridODE-KAN 4-branch (var.) | anchor,6,6,64.12110044053296,61.28555202307567,66.64023774710613,0.03125,0.03125
+NRMSE_timew_ig,Bernards-hybrid KAN 4b (v4) | anchor,Compact Bernards 4b (C2) | anchor,6,0,-9.835406593794456,-10.80040174551224,-8.643085153372564,0.03125,0.03125
+NRMSE_timew_ig,Bernards-hybrid KAN 4b (v4) | anchor,Compact Bernards 4b fixed-rate (C2f) | anchor,6,0,-3.5941362623083255,-4.742033075054671,-2.634407694839829,0.03125,0.03125
+NRMSE_timew_ig,Bernards-hybrid KAN 4b (v4) | anchor,Bernards-hybrid KAN 4b fixed-rate (v4f) | anchor,6,5,4.001503873949166,0.29583896807287235,7.452999730396498,0.09375,0.21875
+NRMSE_timew_ig,Bernards-hybrid KAN 4b (v4) | anchor,Bernards-hybrid KAN 4b no-DL (v4n) | anchor,6,0,-5.753862580906143,-7.504900274467285,-4.6149111315786575,0.03125,0.03125
+NRMSE_timew_ig,Bernards-hybrid KAN 4b (v4) | anchor,Compact Bernards 4b no-DL (C2n) | anchor,6,0,-14.095263724442093,-18.8817919889981,-10.18280869136458,0.03125,0.03125
+p3rate:NRMSE_id,Bernards-hybrid KAN 4b (v4),HybridODE-KAN 4b Veff (v3),4,4,4.199691345722027,1.597063168884148,8.197571688282832,0.125,0.125
+p3rate:NRMSE_id,Bernards-hybrid KAN 4b (v4),HybridODE-KAN 4-branch (var.),4,2,4.3198280585592705,-2.051789227110483,12.324843725690073,0.625,1.0
+p3rate:NRMSE_id,Bernards-hybrid KAN 4b (v4),HybridODE-MLP 4b Veff (v3),4,4,5.5649401259617415,1.8850186886692843,10.06178921011053,0.125,0.125
+p3rate:NRMSE_id,Bernards-hybrid KAN 4b (v4),Compact closed-form 4b Veff (C1),4,4,1.3088966740956443,0.2658606082813042,2.958984015704532,0.125,0.125
+p3rate:NRMSE_id,Bernards-hybrid KAN 4b (v4),Diffusion-type (B7),4,3,5.307951032757071,0.09816804523478373,11.427608995206226,0.25,0.625
+p3rate:NRMSE_id,Bernards-hybrid KAN 4b (v4),Bernards-type (B1),4,4,10.19923519587475,5.180222922537058,16.13868782788903,0.125,0.125
+p3rate:NRMSE_id,Bernards-hybrid KAN 4b (v4),GRU (B4),4,2,0.7635433149200215,-0.6835683147772085,2.2106549446172514,0.625,1.0
+p3rate:NRMSE_id,Bernards-hybrid KAN 4b (v4),Compact Bernards 4b (C2),4,3,0.5086718705569518,-0.30273386139307,1.0155753529605454,0.25,0.625
+p3rate:NRMSE_id,Bernards-hybrid KAN 4b (v4),Compact Bernards 4b no-DL (C2n),4,1,-2.7439837144821464,-5.355810873115896,-0.13215655584839614,0.25,0.625
+p3rate:NRMSE_ig,Bernards-hybrid KAN 4b (v4),HybridODE-KAN 4b Veff (v3),4,0,-4.92631103454952,-7.449327842947154,-2.720224349116611,0.125,0.125
+p3rate:NRMSE_ig,Bernards-hybrid KAN 4b (v4),HybridODE-KAN 4-branch (var.),4,0,-6.718124901698362,-9.313705005992421,-4.919993040264599,0.125,0.125
+p3rate:NRMSE_ig,Bernards-hybrid KAN 4b (v4),HybridODE-MLP 4b Veff (v3),4,0,-5.3988541718071215,-7.382324560780658,-3.7703415419498505,0.125,0.125
+p3rate:NRMSE_ig,Bernards-hybrid KAN 4b (v4),Compact closed-form 4b Veff (C1),4,0,-8.527239337994695,-12.077956807272113,-5.468529709089012,0.125,0.125
+p3rate:NRMSE_ig,Bernards-hybrid KAN 4b (v4),Diffusion-type (B7),4,2,0.4625932821606962,-2.8472015832446607,4.535213275954135,1.0,1.0
+p3rate:NRMSE_ig,Bernards-hybrid KAN 4b (v4),Bernards-type (B1),4,1,0.0976585140757682,-0.9352421848513606,1.3475059890570456,0.875,0.625
+p3rate:NRMSE_ig,Bernards-hybrid KAN 4b (v4),GRU (B4),4,1,-3.276514312140155,-7.283736414032164,0.8094143242775989,0.375,0.625
+p3rate:NRMSE_ig,Bernards-hybrid KAN 4b (v4),Compact Bernards 4b (C2),4,4,0.2039541868110244,0.18448395355833114,0.22342442006371765,0.125,0.125
+p3rate:NRMSE_ig,Bernards-hybrid KAN 4b (v4),Compact Bernards 4b no-DL (C2n),4,4,9.063022981757223,3.9307618829754034,14.195284080539043,0.125,0.125
+p3vd:NRMSE_id,Bernards-hybrid KAN 4b (v4),HybridODE-KAN 4b Veff (v3),4,3,0.4762453167018102,-0.6441839502109656,1.2032833790812805,0.625,0.625
+p3vd:NRMSE_id,Bernards-hybrid KAN 4b (v4),HybridODE-KAN 4-branch (var.),4,4,6.521157146340942,4.240595899431051,8.801718393250832,0.125,0.125
+p3vd:NRMSE_id,Bernards-hybrid KAN 4b (v4),HybridODE-MLP 4b Veff (v3),4,4,0.9189658140467899,0.27637130934592835,1.8901173110106742,0.125,0.125
+p3vd:NRMSE_id,Bernards-hybrid KAN 4b (v4),Compact closed-form 4b Veff (C1),4,3,1.834528711425001,0.03334031083281763,2.9923405892007153,0.25,0.625
+p3vd:NRMSE_id,Bernards-hybrid KAN 4b (v4),Compact Bernards 4b (C2),4,3,0.7451193043281354,0.0008907285000548937,1.3412900500801503,0.25,0.625
+p3vd:NRMSE_id,Bernards-hybrid KAN 4b (v4),Diffusion-type (B7),4,4,2.12432639356778,1.4769215245536356,2.820996959279588,0.125,0.125
+p3vd:NRMSE_id,Bernards-hybrid KAN 4b (v4),Bernards-type (B1),4,4,11.133126319897814,6.224882903726471,16.041369736069157,0.125,0.125
+p3vd:NRMSE_id,Bernards-hybrid KAN 4b (v4),GRU (B4),4,4,6.412260874063398,3.753045861991541,9.600758848020483,0.125,0.125
+p3vd:NRMSE_id,Bernards-hybrid KAN 4b (v4),Compact Bernards 4b no-DL (C2n),4,3,0.6596493482173038,-0.0030885980875436925,1.486001530723676,0.375,0.625
+p3vd:NRMSE_ig,Bernards-hybrid KAN 4b (v4),HybridODE-KAN 4b Veff (v3),4,0,-4.084501030333796,-5.8627215026685136,-2.306280557999079,0.125,0.125
+p3vd:NRMSE_ig,Bernards-hybrid KAN 4b (v4),HybridODE-KAN 4-branch (var.),4,1,-2.4631819838305664,-4.530115674119378,-0.30110840990539445,0.25,0.625
+p3vd:NRMSE_ig,Bernards-hybrid KAN 4b (v4),HybridODE-MLP 4b Veff (v3),4,0,-3.739751196345322,-5.423650689941221,-2.0558517027494227,0.125,0.125
+p3vd:NRMSE_ig,Bernards-hybrid KAN 4b (v4),Compact closed-form 4b Veff (C1),4,0,-4.349654410668485,-6.359828642217878,-2.339480179119094,0.125,0.125
+p3vd:NRMSE_ig,Bernards-hybrid KAN 4b (v4),Compact Bernards 4b (C2),4,4,0.1335600812391884,0.10788270930963462,0.15551453672906845,0.125,0.125
+p3vd:NRMSE_ig,Bernards-hybrid KAN 4b (v4),Diffusion-type (B7),4,0,-1.4621173366403935,-1.9840827881305674,-0.9531008730483466,0.125,0.125
+p3vd:NRMSE_ig,Bernards-hybrid KAN 4b (v4),Bernards-type (B1),4,1,-0.27637909276994943,-0.6656741162635615,0.11291593072366268,0.375,0.625
+p3vd:NRMSE_ig,Bernards-hybrid KAN 4b (v4),GRU (B4),4,4,3.8579067848395328,0.5338276833126603,8.955768287550228,0.125,0.125
+p3vd:NRMSE_ig,Bernards-hybrid KAN 4b (v4),Compact Bernards 4b no-DL (C2n),4,4,17.57861896278124,15.065797416308893,19.184860196567794,0.125,0.125

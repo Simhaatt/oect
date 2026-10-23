@@ -1,0 +1,10 @@
+--- a/src/spicelib/devices/adms/admst/adms.implicit.xml	2023-12-27 18:41:13.000000000 +0000
++++ b/src/spicelib/devices/adms/admst/adms.implicit.xml	2026-10-22 17:08:47.000000000 +0000
+@@ -731,6 +731,7 @@
+   <admst:value-to select="(.|blockvariable)/variable[exists(instance[#modifyn=1])]/#modifyn" path="1"/>
+   <admst:value-to select="(.|blockvariable)/variable[exists(instance[#modifyc=1])]/#modifyc" path="1"/>
+ 
++  <admst:value-to select="(.|blockvariable)/variable/insource" string="no"/>
+   <admst:value-to select="(.|blockvariable)/variable[exists(instance[#modifys=1 or #modifyd=1 or #modifyn=1])]/insource" string="yes"/>
+   <admst:value-to select="(.|blockvariable)/variable[exists(instance[#modifys=1 or #modifyn=1 or #modifyc=1])]/static" string="yes"/>
+   <admst:value-to select="(.|blockvariable)/variable[exists(instance[#modifyd=1])]/dynamic" string="yes"/>

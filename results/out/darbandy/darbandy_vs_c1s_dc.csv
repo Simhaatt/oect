@@ -1,0 +1,17 @@
+model,split,vd,role,R2,NRMSE_pct,n_params
+Darbandy et al.,fit all curves,0.05,train,0.9663053356023303,5.346927209780413,8
+Darbandy et al.,fit all curves,0.4,train,0.9932945450506226,2.213429589243303,8
+Darbandy et al.,fit all curves,-0.05,train,0.9904050176463136,2.9776047978944526,8
+Darbandy et al.,fit all curves,-0.4,train,0.9962390732237226,2.06450274908178,8
+Darbandy et al.,"fit |Vd|=0.05 V, test 0.4 V",0.05,train,0.9841092982674503,3.671937177745915,8
+Darbandy et al.,"fit |Vd|=0.05 V, test 0.4 V",0.4,test,-6.443681382356863,73.74718957967167,8
+Darbandy et al.,"fit |Vd|=0.05 V, test 0.4 V",-0.05,train,0.9979779732961144,1.3669052413560319,8
+Darbandy et al.,"fit |Vd|=0.05 V, test 0.4 V",-0.4,test,0.8649324634404548,12.37210268993269,8
+C1s steady state,fit all curves,0.05,train,0.9701083275275598,5.03615179601996,13
+C1s steady state,fit all curves,0.4,train,0.997325295732407,1.3979430268840791,13
+C1s steady state,fit all curves,-0.05,train,0.9886850609996225,3.2334866624010368,13
+C1s steady state,fit all curves,-0.4,train,0.9945917840917842,2.4756830154784093,13
+C1s steady state,"fit |Vd|=0.05 V, test 0.4 V",0.05,train,0.9818621610286535,3.9229834437944198,13
+C1s steady state,"fit |Vd|=0.05 V, test 0.4 V",0.4,test,0.9920796238120619,2.4056059623882553,13
+C1s steady state,"fit |Vd|=0.05 V, test 0.4 V",-0.05,train,0.98051441864555,4.243279597517859,13
+C1s steady state,"fit |Vd|=0.05 V, test 0.4 V",-0.4,test,0.844371337635391,13.280450849773649,13

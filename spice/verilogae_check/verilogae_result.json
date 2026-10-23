@@ -1,0 +1,11 @@
+{
+ "run_on": "user's computer (Linux VM of the Claude desktop app), VerilogAE 1.0.0, 23 Oct 2026",
+ "model_file": "oect_c1s_retrieve.va (revision 4 parameters)",
+ "dc_grid_points": 5525,
+ "dc_grid_max_rel_diff_ID": 2.7435730933564274e-10,
+ "dc_grid_max_rel_diff_IG": 4.784942582507464e-09,
+ "random_points": 20000,
+ "random_max_rel_diff_ID": 8.128823162273797e-17,
+ "random_max_rel_diff_IG": 0.0,
+ "verilogae_version": "1.0.0"
+}

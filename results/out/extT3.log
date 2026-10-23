@@ -1,0 +1,24 @@
+device: cpu | torch 2.14.1+cu130
+DATA_DIR: /kaggle/input/oect-transients-dataset
+OUT_DIR : /home/claude/oect/run/out
+D1_Vd+0.01 steps: 168 min dt 5.0e-04 max dt 0.44
+D1bS6_Vd+0.1 steps: 528 min dt 2.0e-04 max dt 0.01
+18:02:16 extT3 Bernards-hybrid KAN 4b (v4) 0 0.277s/ep
+18:02:30 extT3 Compact Bernards 4b (C2) 0 0.023s/ep
+18:02:43 extT3 Compact Bernards 4b fixed-rate (C2f) 0 0.022s/ep
+18:03:01 extT3 Bernards-hybrid KAN 4b fixed-rate (v4f) 0 0.030s/ep
+18:05:58 extT3 Bernards-hybrid KAN 4b no-DL (v4n) 0 0.295s/ep
+18:06:14 extT3 Compact Bernards 4b no-DL (C2n) 0 0.025s/ep
+18:09:07 extT3 Bernards-hybrid KAN 4b (v4) 1 0.289s/ep
+18:09:21 extT3 Compact Bernards 4b (C2) 1 0.023s/ep
+18:09:35 extT3 Compact Bernards 4b fixed-rate (C2f) 1 0.022s/ep
+18:09:56 extT3 Bernards-hybrid KAN 4b fixed-rate (v4f) 1 0.035s/ep
+18:13:00 extT3 Bernards-hybrid KAN 4b no-DL (v4n) 1 0.306s/ep
+18:13:16 extT3 Compact Bernards 4b no-DL (C2n) 1 0.026s/ep
+18:16:19 extT3 Bernards-hybrid KAN 4b (v4) 2 0.304s/ep
+18:16:34 extT3 Compact Bernards 4b (C2) 2 0.026s/ep
+18:16:49 extT3 Compact Bernards 4b fixed-rate (C2f) 2 0.025s/ep
+18:17:11 extT3 Bernards-hybrid KAN 4b fixed-rate (v4f) 2 0.036s/ep
+18:20:26 extT3 Bernards-hybrid KAN 4b no-DL (v4n) 2 0.325s/ep
+18:20:40 extT3 Compact Bernards 4b no-DL (C2n) 2 0.024s/ep
+18:20:40 extT3 finished

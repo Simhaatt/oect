@@ -1,0 +1,7 @@
+model,nodes,seconds
+"FD diffusion, N = 25",25,0.0799260139465332
+"FD diffusion, N = 50",50,0.141282320022583
+"FD diffusion, N = 100",100,0.26163530349731445
+"FD diffusion, N = 200",200,0.5253293514251709
+"FD diffusion, N = 400",400,1.1053977012634277
+compact C1s (K = 3),3,0.5825285911560059

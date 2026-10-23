@@ -1,0 +1,24 @@
+device: cpu | torch 2.14.1+cu130
+DATA_DIR: /kaggle/input/oect-transients-dataset
+OUT_DIR : /home/claude/oect/run/out
+D1_Vd+0.01 steps: 168 min dt 5.0e-04 max dt 0.44
+D1bS6_Vd+0.1 steps: 528 min dt 2.0e-04 max dt 0.01
+18:47:28 d1xh Bernards-hybrid KAN 4b (v4) fold 0 seed 0 0.631s/ep
+18:47:50 d1xh Compact Bernards 4b (C2) fold 0 seed 0 0.036s/ep
+18:53:56 d1xh Bernards-hybrid KAN 4b (v4) fold 1 seed 0 0.609s/ep
+18:54:17 d1xh Compact Bernards 4b (C2) fold 1 seed 0 0.035s/ep
+19:00:09 d1xh Bernards-hybrid KAN 4b (v4) fold 2 seed 0 0.586s/ep
+19:00:29 d1xh Compact Bernards 4b (C2) fold 2 seed 0 0.033s/ep
+19:06:21 d1xh Bernards-hybrid KAN 4b (v4) fold 0 seed 1 0.587s/ep
+19:06:43 d1xh Compact Bernards 4b (C2) fold 0 seed 1 0.037s/ep
+19:12:34 d1xh Bernards-hybrid KAN 4b (v4) fold 1 seed 1 0.584s/ep
+19:12:55 d1xh Compact Bernards 4b (C2) fold 1 seed 1 0.036s/ep
+19:18:36 d1xh Bernards-hybrid KAN 4b (v4) fold 2 seed 1 0.567s/ep
+19:18:58 d1xh Compact Bernards 4b (C2) fold 2 seed 1 0.038s/ep
+19:24:58 d1xh Bernards-hybrid KAN 4b (v4) fold 0 seed 2 0.599s/ep
+19:25:19 d1xh Compact Bernards 4b (C2) fold 0 seed 2 0.035s/ep
+19:31:28 d1xh Bernards-hybrid KAN 4b (v4) fold 1 seed 2 0.615s/ep
+19:31:50 d1xh Compact Bernards 4b (C2) fold 1 seed 2 0.036s/ep
+19:37:26 d1xh Bernards-hybrid KAN 4b (v4) fold 2 seed 2 0.559s/ep
+19:37:45 d1xh Compact Bernards 4b (C2) fold 2 seed 2 0.033s/ep
+19:37:45 d1xh finished

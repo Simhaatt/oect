@@ -1,0 +1,30 @@
+device: cpu | torch 2.14.1+cu130
+DATA_DIR: /kaggle/input/oect-transients-dataset
+OUT_DIR : /home/claude/oect/run/out
+D1_Vd+0.01 steps: 168 min dt 5.0e-04 max dt 0.44
+D1bS6_Vd+0.1 steps: 528 min dt 2.0e-04 max dt 0.01
+{'ch1': {'sameness': 0.37397971389165674, 'spike': 89.36184682525179}, 'ch2': {'sameness': 0.9684059204339274, 'spike': 198.88122718137026}, 'gate_channel': 'MeasResult2'}
+scale factors (b): k_id=0.039, k_ig=0.020
+{
+ "d1b_a": {
+  "R2_id": -141.8441184807967,
+  "R2_ig": 0.3059014379980829,
+  "NRMSE_pct_id": 341.470573577761,
+  "NRMSE_pct_ig": 23.804616423675117,
+  "charge_err_pct": 92.45081804919184
+ },
+ "d1b_b": {
+  "R2_id": -4344.702967362753,
+  "R2_ig": -4.0719820914666425,
+  "NRMSE_pct_id": 1525.914767765672,
+  "NRMSE_pct_ig": 75.37631692368757,
+  "charge_err_pct": 89.53250100858502
+ },
+ "d1b_a_train": {
+  "R2_id": 0.862953604444623,
+  "R2_ig": 0.9203520558401455,
+  "NRMSE_pct_id": 10.930397505141734,
+  "NRMSE_pct_ig": 9.00780558438745,
+  "charge_err_pct": 83.6397199918083
+ }
+}

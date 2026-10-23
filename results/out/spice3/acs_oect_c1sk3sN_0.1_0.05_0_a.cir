@@ -1,0 +1,12 @@
+* AC symmetry
+.include oect_c1sk3sN.lib
+Vg g 0 DC 0.1 
+Va a 0 DC 0.05 AC 1
+Vc c 0 DC -0.05
+X1 a g c oect_c1sk3sN
+.ac dec 10 1m 1k
+.control
+run
+wrdata acs_oect_c1sk3sN_0.1_0.05_0_a.dat i(Vg) i(Va) i(Vc)
+.endc
+.end

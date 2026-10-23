@@ -1,0 +1,68 @@
+                                            max    median
+model                                                    
+C1 (alpha fitted)                      0.236885  0.065410
+C1s K3 old share                       0.091338  0.026641
+C1s K3 sym-share (v2)                  0.080580  0.010082
+C1s K3 sym-share, polished (final v3)  0.098197  0.008627
+C1s K4 old share (paper v1)            0.309867  0.058738
+                                    model   vg    vx drive  max_rel_diff
+0   C1s K3 sym-share, polished (final v3)  0.1  0.05     g      0.098197
+1   C1s K3 sym-share, polished (final v3)  0.1  0.05     a      0.003597
+2   C1s K3 sym-share, polished (final v3)  0.1  0.20     g      0.035758
+3   C1s K3 sym-share, polished (final v3)  0.1  0.20     a      0.003345
+4   C1s K3 sym-share, polished (final v3)  0.3  0.05     g      0.053930
+5   C1s K3 sym-share, polished (final v3)  0.3  0.05     a      0.004189
+6   C1s K3 sym-share, polished (final v3)  0.3  0.20     g      0.013483
+7   C1s K3 sym-share, polished (final v3)  0.3  0.20     a      0.003397
+8   C1s K3 sym-share, polished (final v3)  0.5  0.05     g      0.043155
+9   C1s K3 sym-share, polished (final v3)  0.5  0.05     a      0.006466
+10  C1s K3 sym-share, polished (final v3)  0.5  0.20     g      0.010789
+11  C1s K3 sym-share, polished (final v3)  0.5  0.20     a      0.004461
+12                  C1s K3 sym-share (v2)  0.1  0.05     g      0.080580
+13                  C1s K3 sym-share (v2)  0.1  0.05     a      0.004385
+14                  C1s K3 sym-share (v2)  0.1  0.20     g      0.043071
+15                  C1s K3 sym-share (v2)  0.1  0.20     a      0.004074
+16                  C1s K3 sym-share (v2)  0.3  0.05     g      0.051310
+17                  C1s K3 sym-share (v2)  0.3  0.05     a      0.005072
+18                  C1s K3 sym-share (v2)  0.3  0.20     g      0.016998
+19                  C1s K3 sym-share (v2)  0.3  0.20     a      0.004145
+20                  C1s K3 sym-share (v2)  0.5  0.05     g      0.049369
+21                  C1s K3 sym-share (v2)  0.5  0.05     a      0.007822
+22                  C1s K3 sym-share (v2)  0.5  0.20     g      0.012342
+23                  C1s K3 sym-share (v2)  0.5  0.20     a      0.005302
+24                       C1s K3 old share  0.1  0.05     g      0.091338
+25                       C1s K3 old share  0.1  0.05     a      0.004436
+26                       C1s K3 old share  0.1  0.20     g      0.086012
+27                       C1s K3 old share  0.1  0.20     a      0.008334
+28                       C1s K3 old share  0.3  0.05     g      0.056848
+29                       C1s K3 old share  0.3  0.05     a      0.005153
+30                       C1s K3 old share  0.3  0.20     g      0.069330
+31                       C1s K3 old share  0.3  0.20     a      0.017012
+32                       C1s K3 old share  0.5  0.05     g      0.051013
+33                       C1s K3 old share  0.5  0.05     a      0.007920
+34                       C1s K3 old share  0.5  0.20     g      0.036269
+35                       C1s K3 old share  0.5  0.20     a      0.015366
+36            C1s K4 old share (paper v1)  0.1  0.05     g      0.091223
+37            C1s K4 old share (paper v1)  0.1  0.05     a      0.004446
+38            C1s K4 old share (paper v1)  0.1  0.20     g      0.309867
+39            C1s K4 old share (paper v1)  0.1  0.20     a      0.032779
+40            C1s K4 old share (paper v1)  0.3  0.05     g      0.072918
+41            C1s K4 old share (paper v1)  0.3  0.05     a      0.006713
+42            C1s K4 old share (paper v1)  0.3  0.20     g      0.242978
+43            C1s K4 old share (paper v1)  0.3  0.20     a      0.059808
+44            C1s K4 old share (paper v1)  0.5  0.05     g      0.050973
+45            C1s K4 old share (paper v1)  0.5  0.05     a      0.008049
+46            C1s K4 old share (paper v1)  0.5  0.20     g      0.134556
+47            C1s K4 old share (paper v1)  0.5  0.20     a      0.057668
+48                      C1 (alpha fitted)  0.1  0.05     g      0.082575
+49                      C1 (alpha fitted)  0.1  0.05     a      0.007346
+50                      C1 (alpha fitted)  0.1  0.20     g      0.236885
+51                      C1 (alpha fitted)  0.1  0.20     a      0.018959
+52                      C1 (alpha fitted)  0.3  0.05     g      0.079747
+53                      C1 (alpha fitted)  0.3  0.05     a      0.013710
+54                      C1 (alpha fitted)  0.3  0.20     g      0.186145
+55                      C1 (alpha fitted)  0.3  0.20     a      0.038163
+56                      C1 (alpha fitted)  0.5  0.05     g      0.061796
+57                      C1 (alpha fitted)  0.5  0.05     a      0.027537
+58                      C1 (alpha fitted)  0.5  0.20     g      0.116922
+59                      C1 (alpha fitted)  0.5  0.20     a      0.069025

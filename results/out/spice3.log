@@ -1,0 +1,42 @@
+device: cpu | torch 2.14.1+cu130
+DATA_DIR: /kaggle/input/oect-transients-dataset
+OUT_DIR : /home/claude/oect/run/out
+D1_Vd+0.01 steps: 168 min dt 5.0e-04 max dt 0.44
+D1bS6_Vd+0.1 steps: 528 min dt 2.0e-04 max dt 0.01
+
+== c1sk3 tran
+    model        traj  spice_vs_torch_id_pct  spice_vs_torch_ig_pct  R2_id_meas  R2_ig_meas  spice_s  spice_points  torch_s  warnings
+0  c1sk3  D1_Vd+0.01                0.58075                0.53062     0.96293     0.97917  2.01937          5041  0.01754         0
+1  c1sk3  D1_Vd+0.05                0.51291                0.53332     0.96120     0.98134  0.87694          5041  0.00842         0
+2  c1sk3  D1_Vd+0.40                0.02416                0.30391     0.94858     0.97121  1.04863          5041  0.01867         0
+3  c1sk3  D1_Vd-0.01                0.42754                0.53042     0.95647     0.96984  1.54979          5041  0.00426         0
+4  c1sk3  D1_Vd-0.05                0.25308                0.53184     0.98392     0.99412  0.83143          5041  0.00444         0
+5  c1sk3  D1_Vd-0.40                0.11309                0.63251     0.95021     0.88264  1.12054          5041  0.01641         0
+
+== c1sk3 step
+    model max_step  d_id_pct  d_ig_pct   seconds  points
+0  c1sk3       5m   0.47914   0.99707   0.61106    2044
+1  c1sk3       1m   0.09401   0.19906   2.79088   10039
+2  c1sk3     0.2m   0.00312   0.00658  11.40310   50035
+3  c1sk3    0.05m   0.00000   0.00000  40.96452  200031
+
+== c1sk3 gst
+    model   vg  odd_symmetry_err_pct  d2_at0_rel  max_jump_d3_rel  warnings
+0  c1sk3  0.1                   0.0        -0.0             1.65         0
+1  c1sk3  0.3                   0.0        -0.0             2.00         0
+2  c1sk3  0.5                   0.0        -0.0             1.00         0
+
+== c1sk3 smooth
+    model    vd  gm_max_S  cgg_max_F  cgg_min_F  max_rel_step_dgm  max_rel_step_dcgg  gds_min_S
+0  c1sk3 -0.40   0.01026    0.00056    0.00001           0.09171            0.20746    0.00038
+1  c1sk3 -0.05   0.00128    0.00056    0.00004           0.21475            0.07722    0.00237
+2  c1sk3  0.05   0.00128    0.00056    0.00005           0.24469            0.06112    0.00363
+3  c1sk3  0.40   0.01026    0.00056    0.00001           0.08445            0.19514    0.01194
+
+== c1sk3 ac
+    model   vg  gm_dc_S  gm_10Hz_S  C_10Hz_F  f_3dB_gm_Hz  warnings
+0  c1sk3  0.1  0.00044    0.00073   0.00000          NaN         0
+1  c1sk3  0.3  0.00102    0.00092   0.00001          NaN         0
+2  c1sk3  0.5  0.00123    0.00044   0.00001      0.28184         0
+
+== dc grid {'model': 'c1sk3', 'points_expected': 5525, 'points_returned': 5525, 'finite': 5525, 'warnings': 0, 'seconds': 1.6794779300689697}

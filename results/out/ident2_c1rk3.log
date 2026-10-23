@@ -1,0 +1,9 @@
+device: cpu | torch 2.14.1+cu130
+DATA_DIR: /kaggle/input/oect-transients-dataset
+OUT_DIR : /home/claude/oect/run/out
+D1_Vd+0.01 steps: 168 min dt 5.0e-04 max dt 0.44
+D1bS6_Vd+0.1 steps: 528 min dt 2.0e-04 max dt 0.01
+c1rk3: p=23 N=2016 SSR=72.889 s2=0.03657 threshold dJ=0.1404 J0=79.3423
+15:37:32 cm_a[0] val 0.005215 gnSE 0.000322 CI [0.004502257332205772, 0.005804224405437708] minDJ 0
+15:38:30 cm_a[1] val 0.309 gnSE 0.0189 CI [0.29302164931246755, 0.4151799694961071] minDJ -0.666
+15:39:52 cm_a[2] val -0.00875 gnSE 0.0201 CI [-0.009246599048176514, -0.00830968160927216] minDJ -0.0258

@@ -1,0 +1,40 @@
+device: cpu | torch 2.14.1+cu130
+DATA_DIR: /kaggle/input/oect-transients-dataset
+OUT_DIR : /home/claude/oect/run/out
+D1_Vd+0.01 steps: 168 min dt 5.0e-04 max dt 0.44
+D1bS6_Vd+0.1 steps: 528 min dt 2.0e-04 max dt 0.01
+05:24:11 d4b Fig.S09 HybridODE-KAN 4b Veff (v3) L2 0 1.23s/ep
+05:28:02 d4b Fig.S09 Bernards-hybrid KAN 4b (v4) L2 0 1.15s/ep
+05:32:04 d4b Fig.S09 HybridODE-KAN 4b Veff (v3) L3 0 1.21s/ep
+05:35:56 d4b Fig.S09 Bernards-hybrid KAN 4b (v4) L3 0 1.16s/ep
+05:36:12 d4b Fig.S09 Compact closed-form 4b Veff (C1) C1 0 0.08s/ep
+05:36:47 d4b Fig.S09 Diffusion-type (B7) B7 0 0.18s/ep
+05:37:15 d4b Fig.S09 GRU (B4) GRU 0 0.14s/ep
+05:41:20 d4b Fig.S09 HybridODE-KAN 4b Veff (v3) L2 1 1.22s/ep
+05:45:12 d4b Fig.S09 Bernards-hybrid KAN 4b (v4) L2 1 1.16s/ep
+05:49:25 d4b Fig.S09 HybridODE-KAN 4b Veff (v3) L3 1 1.26s/ep
+05:53:27 d4b Fig.S09 Bernards-hybrid KAN 4b (v4) L3 1 1.21s/ep
+05:53:57 d4b Fig.S09 GRU (B4) GRU 1 0.15s/ep
+05:58:14 d4b Fig.S09 HybridODE-KAN 4b Veff (v3) L2 2 1.28s/ep
+06:02:15 d4b Fig.S09 Bernards-hybrid KAN 4b (v4) L2 2 1.20s/ep
+06:06:27 d4b Fig.S09 HybridODE-KAN 4b Veff (v3) L3 2 1.26s/ep
+06:10:39 d4b Fig.S09 Bernards-hybrid KAN 4b (v4) L3 2 1.26s/ep
+06:11:09 d4b Fig.S09 GRU (B4) GRU 2 0.15s/ep
+06:15:28 d4b Fig.S13 HybridODE-KAN 4b Veff (v3) L2 0 1.29s/ep
+06:19:27 d4b Fig.S13 Bernards-hybrid KAN 4b (v4) L2 0 1.19s/ep
+06:23:37 d4b Fig.S13 HybridODE-KAN 4b Veff (v3) L3 0 1.25s/ep
+06:27:31 d4b Fig.S13 Bernards-hybrid KAN 4b (v4) L3 0 1.17s/ep
+06:27:49 d4b Fig.S13 Compact closed-form 4b Veff (C1) C1 0 0.09s/ep
+06:28:25 d4b Fig.S13 Diffusion-type (B7) B7 0 0.18s/ep
+06:28:56 d4b Fig.S13 GRU (B4) GRU 0 0.15s/ep
+06:33:08 d4b Fig.S13 HybridODE-KAN 4b Veff (v3) L2 1 1.26s/ep
+06:37:09 d4b Fig.S13 Bernards-hybrid KAN 4b (v4) L2 1 1.20s/ep
+06:41:29 d4b Fig.S13 HybridODE-KAN 4b Veff (v3) L3 1 1.30s/ep
+06:45:32 d4b Fig.S13 Bernards-hybrid KAN 4b (v4) L3 1 1.21s/ep
+06:46:04 d4b Fig.S13 GRU (B4) GRU 1 0.16s/ep
+06:50:36 d4b Fig.S13 HybridODE-KAN 4b Veff (v3) L2 2 1.35s/ep
+06:54:50 d4b Fig.S13 Bernards-hybrid KAN 4b (v4) L2 2 1.27s/ep
+06:59:17 d4b Fig.S13 HybridODE-KAN 4b Veff (v3) L3 2 1.33s/ep
+07:03:22 d4b Fig.S13 Bernards-hybrid KAN 4b (v4) L3 2 1.22s/ep
+07:03:53 d4b Fig.S13 GRU (B4) GRU 2 0.15s/ep
+07:03:53 d4b finished

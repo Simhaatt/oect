@@ -1,0 +1,18 @@
+device: cpu | torch 2.14.1+cu130
+DATA_DIR: /kaggle/input/oect-transients-dataset
+OUT_DIR : /home/claude/oect/run/out
+D1_Vd+0.01 steps: 168 min dt 5.0e-04 max dt 0.44
+D1bS6_Vd+0.1 steps: 528 min dt 2.0e-04 max dt 0.01
+14:01:22 d1kPb Compact closed-form 4b Veff (C1) fold 0 seed 0 0.047s/ep
+14:01:32 d1kPb Diffusion-type (B7) fold 0 seed 0 0.017s/ep
+14:02:08 d1kPb Compact Bernards sym (C2s) fold 0 seed 0 0.059s/ep
+14:02:22 d1kPb Bernards-type (B1) fold 0 seed 0 0.024s/ep
+14:03:07 d1kPb Compact closed-form 4b Veff (C1) fold 1 seed 0 0.074s/ep
+14:03:21 d1kPb Diffusion-type (B7) fold 1 seed 0 0.025s/ep
+14:03:59 d1kPb Compact Bernards sym (C2s) fold 1 seed 0 0.063s/ep
+14:04:11 d1kPb Bernards-type (B1) fold 1 seed 0 0.020s/ep
+14:04:53 d1kPb Compact closed-form 4b Veff (C1) fold 2 seed 0 0.069s/ep
+14:05:09 d1kPb Diffusion-type (B7) fold 2 seed 0 0.028s/ep
+14:05:56 d1kPb Compact Bernards sym (C2s) fold 2 seed 0 0.077s/ep
+14:06:10 d1kPb Bernards-type (B1) fold 2 seed 0 0.024s/ep
+14:06:10 d1kPb finished

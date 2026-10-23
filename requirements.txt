@@ -1,0 +1,10 @@
+# Versions used for the paper (Python 3.13.16, Linux x86-64, CPU only). Newer versions will very likely work, but the fits
+# were run with these; L-BFGS results can change in the last digits with other torch builds.
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+matplotlib==3.11.2
+torch==2.14.1
+pyarrow==26.0.0      # parquet files in data/processed
+openpyxl==3.1.5      # reading the D4 Excel files
+# optional, only for spice/verilogae_check/ (second Verilog-A compiler):  verilogae==1.0.0

@@ -1,0 +1,10 @@
+device: cpu | torch 2.14.1+cu130
+DATA_DIR: /kaggle/input/oect-transients-dataset
+OUT_DIR : /home/claude/oect/run/out
+D1_Vd+0.01 steps: 168 min dt 5.0e-04 max dt 0.44
+D1bS6_Vd+0.1 steps: 528 min dt 2.0e-04 max dt 0.01
+14:12:24 extTkPb Compact closed-form 4b Veff (C1) 0 0.033s/ep
+14:12:44 extTkPb Compact Bernards sym (C2s) 0 0.034s/ep
+14:12:52 extTkPb Diffusion-type (B7) 0 0.012s/ep
+14:12:58 extTkPb Bernards-type (B1) 0 0.010s/ep
+14:12:58 extTkPb finished

@@ -1,0 +1,9 @@
+device: cpu | torch 2.14.1+cu130
+DATA_DIR: /kaggle/input/oect-transients-dataset
+OUT_DIR : /home/claude/oect/run/out
+D1_Vd+0.01 steps: 168 min dt 5.0e-04 max dt 0.44
+D1bS6_Vd+0.1 steps: 528 min dt 2.0e-04 max dt 0.01
+         model  peak_gm_meas  peak_gm_spice  R2_gm_spice_eq  R2_yg_spice_eq  R2_gm_transient  R2_yg_transient  n_bins
+0      c1sk3sN           0.0            0.0           0.011           0.981            0.011            0.981      51
+1    c1sk3sNac           0.0            0.0           0.991           0.971            0.993            0.971      51
+2  c1sk3sNacft           0.0            0.0           0.802           0.847            0.801            0.848      51

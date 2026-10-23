@@ -1,0 +1,13 @@
+* c1sk3 GST
+.include oect_c1sk3.lib
+Vg g 0 DC 0.3
+Vx d 0 DC 0
+Ex s 0 d 0 -1
+X1 d g s oect_c1sk3
+.options reltol=1e-6 abstol=1e-16
+.dc Vx -0.1 0.1 0.0005
+.control
+run
+wrdata c1sk3_gst0.3.dat i(Vx)
+.endc
+.end

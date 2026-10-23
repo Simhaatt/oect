@@ -1,0 +1,66 @@
+// ekv: closed-form charge-state OECT compact model (C1s), 3 relaxation branches.
+// u = ((V(g,s) - VGC)/VGR) - ALPHA*V(d,s)/VGR;  ds_i/dt = k_i (s_eq,i - s_i);  s_eq,i = B_i + A_i/(1+exp(-(u-V_i)/W_i));  1/k_i = exp(C_i + D_i u)
+// I(g,s) = IG0*(sum CAP_i ds_i/dt + L0 + L1 u);  I(d,s) = ID0*((V(d,s)/VD0)*(G0 + sum G1_i s_i) - f*sum CAP_i ds_i/dt),  f = 1/(1+exp(-(F0 + F1 V(d,s)/VDR)))
+`include "discipline.h"
+module ekv(d, g, s, b); inout d, g, s, b; electrical d, g, s, b;
+  electrical x0, x1, x2;
+  (* desc="centre of the gate-voltage normalisation", units="V" *) parameter real VGC = 0.25 from (-inf:inf);
+  (* desc="half-range of the gate-voltage normalisation", units="V" *) parameter real VGR = 0.25 from (0:inf);
+  (* desc="drain-voltage weight in u (1/2: source/drain symmetric)", units="" *) parameter real ALPHA = 0.5 from [0:1];
+  (* desc="drain-voltage scale of the conductance term", units="V" *) parameter real VD0 = 0.4 from (0:inf);
+  (* desc="drain-voltage scale of the drain share f", units="V" *) parameter real VDR = 0.4 from (0:inf);
+  (* desc="gate-current scale", units="A" *) parameter real IG0 = 0.001058784197 from (0:inf);
+  (* desc="drain-current scale", units="A" *) parameter real ID0 = 0.006665738299 from (0:inf);
+  (* desc="conductance offset (units of ID0/VD0)", units="" *) parameter real G0 = 0.9378659129 from (-inf:inf);
+  (* desc="IG0/ID0 for the symmetric drain share (physical share = 1/(1+exp(-F1 V_D/VDR)))", units="" *) parameter real FS = 0.1588397488 from (0:inf);
+  (* desc="1: gate leakage leaves through drain and source with the same share as the ionic current", units="" *) parameter real LSH = 0 from [0:1];
+  (* desc="logit offset of the drain share (0 for the symmetric model)", units="" *) parameter real F0 = 0 from (-inf:inf);
+  (* desc="slope of the drain-share logit with V_D/VDR", units="" *) parameter real F1 = -0.9664004445 from (-inf:inf);
+  (* desc="leakage offset (units of IG0)", units="" *) parameter real L0 = -0.05500996858 from (-inf:inf);
+  (* desc="leakage slope with u (units of IG0)", units="" *) parameter real L1 = -0.01399746165 from (-inf:inf);
+  (* desc="branch 0: amplitude of the equilibrium charge", units="" *) parameter real A0 = 0.006944449153 from (-inf:inf);
+  (* desc="branch 0: offset of the equilibrium charge", units="" *) parameter real B0 = 0 from (-inf:inf);
+  (* desc="branch 0: sigmoid midpoint in u", units="" *) parameter real V0 = -0.6390141845 from (-inf:inf);
+  (* desc="branch 0: sigmoid width in u", units="" *) parameter real W0 = 1.005860864 from (0:inf);
+  (* desc="branch 0: ln(time constant / 1 s) at u = 0", units="" *) parameter real C0 = -4.661889553 from (-inf:inf);
+  (* desc="branch 0: slope of ln(time constant) with u", units="" *) parameter real D0 = -0.8063103557 from (-inf:inf);
+  (* desc="branch 0: charge weight in the gate current", units="" *) parameter real CAP0 = 1 from (0:inf);
+  (* desc="branch 0: conductance slope", units="" *) parameter real G1_0 = -10.1874342 from (-inf:inf);
+  (* desc="branch 1: amplitude of the equilibrium charge", units="" *) parameter real A1 = 0.1068710834 from (-inf:inf);
+  (* desc="branch 1: offset of the equilibrium charge", units="" *) parameter real B1 = 0 from (-inf:inf);
+  (* desc="branch 1: sigmoid midpoint in u", units="" *) parameter real V1 = -0.3546062112 from (-inf:inf);
+  (* desc="branch 1: sigmoid width in u", units="" *) parameter real W1 = 0.2676739153 from (0:inf);
+  (* desc="branch 1: ln(time constant / 1 s) at u = 0", units="" *) parameter real C1 = -1.051779151 from (-inf:inf);
+  (* desc="branch 1: slope of ln(time constant) with u", units="" *) parameter real D1 = -1.138982773 from (-inf:inf);
+  (* desc="branch 1: charge weight in the gate current", units="" *) parameter real CAP1 = 1 from (0:inf);
+  (* desc="branch 1: conductance slope", units="" *) parameter real G1_1 = -0.5692139268 from (-inf:inf);
+  (* desc="branch 2: amplitude of the equilibrium charge", units="" *) parameter real A2 = 0.4403816462 from (-inf:inf);
+  (* desc="branch 2: offset of the equilibrium charge", units="" *) parameter real B2 = 0 from (-inf:inf);
+  (* desc="branch 2: sigmoid midpoint in u", units="" *) parameter real V2 = 0.8798310757 from (-inf:inf);
+  (* desc="branch 2: sigmoid width in u", units="" *) parameter real W2 = 0.4866178448 from (0:inf);
+  (* desc="branch 2: ln(time constant / 1 s) at u = 0", units="" *) parameter real C2 = 0.8163880706 from (-inf:inf);
+  (* desc="branch 2: slope of ln(time constant) with u", units="" *) parameter real D2 = -0.7440441251 from (-inf:inf);
+  (* desc="branch 2: charge weight in the gate current", units="" *) parameter real CAP2 = 1 from (0:inf);
+  (* desc="branch 2: conductance slope", units="" *) parameter real G1_2 = -1.669323325 from (-inf:inf);
+  real u, f, G, ich, se0, kr0, se1, kr1, se2, kr2;
+  analog begin
+    u = (V(g,s)-VGC)/VGR - ALPHA*V(d,s)/VGR;
+    se0 = B0+A0/(1+exp(-(u-V0)/W0));
+    kr0 = exp(-(C0+D0*u));
+    I(x0) <+ ddt(V(x0));
+    I(x0) <+ -(se0-V(x0))*kr0;
+    se1 = B1+A1/(1+exp(-(u-V1)/W1));
+    kr1 = exp(-(C1+D1*u));
+    I(x1) <+ ddt(V(x1));
+    I(x1) <+ -(se1-V(x1))*kr1;
+    se2 = B2+A2/(1+exp(-(u-V2)/W2));
+    kr2 = exp(-(C2+D2*u));
+    I(x2) <+ ddt(V(x2));
+    I(x2) <+ -(se2-V(x2))*kr2;
+    G = G0 + G1_0*V(x0) + G1_1*V(x1) + G1_2*V(x2);
+    ich = CAP0*(se0-V(x0))*kr0 + CAP1*(se1-V(x1))*kr1 + CAP2*(se2-V(x2))*kr2;
+    f = FS/(1+exp(-(F0+F1*V(d,s)/VDR)));
+    I(g,s) <+ IG0*(ich + L0 + L1*u);
+    I(d,s) <+ ID0*((V(d,s)/VD0)*G - f*(ich + LSH*(L0 + L1*u)));
+  end
+endmodule

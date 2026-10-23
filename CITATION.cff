@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this code or the released Verilog-A model, please cite it as below."
+title: "oect-compact-model: a charge-conserving compact model of organic electrochemical transistors (code, protocol record and Verilog-A release)"
+type: software
+authors:
+  - family-names: "T. T."
+    given-names: "Simhaa"
+    email: "simhaa2310510@ssn.edu.in"
+    affiliation: "SSN College of Engineering, Chennai, India"
+license: MIT
+version: "1.0"
+date-released: "2026-10-23"

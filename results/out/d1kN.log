@@ -1,0 +1,24 @@
+device: cpu | torch 2.14.1+cu130
+DATA_DIR: /kaggle/input/oect-transients-dataset
+OUT_DIR : /home/claude/oect/run/out
+D1_Vd+0.01 steps: 168 min dt 5.0e-04 max dt 0.44
+D1bS6_Vd+0.1 steps: 528 min dt 2.0e-04 max dt 0.01
+14:13:59 d1kN Compact closed-form norm K3 symshare (C1n) fold 0 seed 0 0.065s/ep
+14:15:34 d1kN Compact closed-form norm K4 symshare (C1n) fold 0 seed 0 0.159s/ep
+14:16:06 d1kN Compact closed-form norm K1 symshare (C1n) fold 0 seed 0 0.052s/ep
+14:16:40 d1kN Compact closed-form norm K2 symshare (C1n) fold 0 seed 0 0.058s/ep
+14:18:08 d1kN Compact closed-form norm K5 symshare (C1n) fold 0 seed 0 0.146s/ep
+14:19:43 d1kN Compact tied-G norm K3 symshare (C1tn) fold 0 seed 0 0.157s/ep
+14:21:10 d1kN Compact closed-form norm K3 symshare (C1n) fold 1 seed 0 0.145s/ep
+14:22:21 d1kN Compact closed-form norm K4 symshare (C1n) fold 1 seed 0 0.118s/ep
+14:22:47 d1kN Compact closed-form norm K1 symshare (C1n) fold 1 seed 0 0.044s/ep
+14:23:22 d1kN Compact closed-form norm K2 symshare (C1n) fold 1 seed 0 0.058s/ep
+14:24:50 d1kN Compact closed-form norm K5 symshare (C1n) fold 1 seed 0 0.145s/ep
+14:25:17 d1kN Compact tied-G norm K3 symshare (C1tn) fold 1 seed 0 0.046s/ep
+14:26:11 d1kN Compact closed-form norm K3 symshare (C1n) fold 2 seed 0 0.089s/ep
+14:27:08 d1kN Compact closed-form norm K4 symshare (C1n) fold 2 seed 0 0.095s/ep
+14:27:25 d1kN Compact closed-form norm K1 symshare (C1n) fold 2 seed 0 0.029s/ep
+14:28:09 d1kN Compact closed-form norm K2 symshare (C1n) fold 2 seed 0 0.074s/ep
+14:29:05 d1kN Compact closed-form norm K5 symshare (C1n) fold 2 seed 0 0.093s/ep
+14:30:04 d1kN Compact tied-G norm K3 symshare (C1tn) fold 2 seed 0 0.099s/ep
+14:30:04 d1kN finished

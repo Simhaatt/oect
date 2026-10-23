@@ -1,0 +1,30 @@
+{
+ "collapse_alpha_free_model": 0.31,
+ "alpha_KAN $V_\\mathrm{eff}$": [
+  0.5530884398354424,
+  0.06949116724023041,
+  9
+ ],
+ "alpha_KAN $V_\\mathrm{eff}$+$V_D$": [
+  0.3773147563139598,
+  0.1469845099027267,
+  9
+ ],
+ "alpha_C1 closed form": [
+  0.4400804440180461,
+  0.09763061757468411,
+  9
+ ],
+ "kan_active_coeffs": [
+  [
+   "HybridODE-KAN 4-branch (var.)",
+   359,
+   512
+  ],
+  [
+   "HybridODE-KAN 4b Veff (v3)",
+   322,
+   512
+  ]
+ ]
+}

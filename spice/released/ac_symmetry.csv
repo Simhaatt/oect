@@ -1,0 +1,73 @@
+model,vg,vx,drive,max_rel_diff
+"C1s K3, normalised fit (final v4)",0.1,0.05,g,0.061540841378224756
+"C1s K3, normalised fit (final v4)",0.1,0.05,a,0.0020244110725490855
+"C1s K3, normalised fit (final v4)",0.1,0.2,g,0.016855980170252166
+"C1s K3, normalised fit (final v4)",0.1,0.2,a,0.00185973087978704
+"C1s K3, normalised fit (final v4)",0.3,0.05,g,0.031046791650654406
+"C1s K3, normalised fit (final v4)",0.3,0.05,a,0.0023841926307016153
+"C1s K3, normalised fit (final v4)",0.3,0.2,g,0.007946738599522074
+"C1s K3, normalised fit (final v4)",0.3,0.2,a,0.0019491137462637773
+"C1s K3, normalised fit (final v4)",0.5,0.05,g,0.022691663279710627
+"C1s K3, normalised fit (final v4)",0.5,0.05,a,0.003675546057848158
+"C1s K3, normalised fit (final v4)",0.5,0.2,g,0.00577113691481004
+"C1s K3, normalised fit (final v4)",0.5,0.2,a,0.0024920621453994158
+"C1s K3 sym-share, polished (final v3)",0.1,0.05,g,0.09819738010005359
+"C1s K3 sym-share, polished (final v3)",0.1,0.05,a,0.0035971240053196745
+"C1s K3 sym-share, polished (final v3)",0.1,0.2,g,0.03575826357694986
+"C1s K3 sym-share, polished (final v3)",0.1,0.2,a,0.0033447749645377847
+"C1s K3 sym-share, polished (final v3)",0.3,0.05,g,0.05393029055845877
+"C1s K3 sym-share, polished (final v3)",0.3,0.05,a,0.004189024900602168
+"C1s K3 sym-share, polished (final v3)",0.3,0.2,g,0.01348256688264479
+"C1s K3 sym-share, polished (final v3)",0.3,0.2,a,0.003397362969834298
+"C1s K3 sym-share, polished (final v3)",0.5,0.05,g,0.04315467236627166
+"C1s K3 sym-share, polished (final v3)",0.5,0.05,a,0.006465767043053171
+"C1s K3 sym-share, polished (final v3)",0.5,0.2,g,0.010788667764842287
+"C1s K3 sym-share, polished (final v3)",0.5,0.2,a,0.004460748806391555
+C1s K3 sym-share (v2),0.1,0.05,g,0.08057963372116689
+C1s K3 sym-share (v2),0.1,0.05,a,0.004384992609699169
+C1s K3 sym-share (v2),0.1,0.2,g,0.04307092927521934
+C1s K3 sym-share (v2),0.1,0.2,a,0.004073927756077307
+C1s K3 sym-share (v2),0.3,0.05,g,0.05131017706064653
+C1s K3 sym-share (v2),0.3,0.05,a,0.0050723468508992
+C1s K3 sym-share (v2),0.3,0.2,g,0.01699821008071188
+C1s K3 sym-share (v2),0.3,0.2,a,0.004144749329957824
+C1s K3 sym-share (v2),0.5,0.05,g,0.04936925264445636
+C1s K3 sym-share (v2),0.5,0.05,a,0.007821611736484595
+C1s K3 sym-share (v2),0.5,0.2,g,0.012342308043219863
+C1s K3 sym-share (v2),0.5,0.2,a,0.005301745273732595
+C1s K3 old share,0.1,0.05,g,0.09133826792336447
+C1s K3 old share,0.1,0.05,a,0.004436498069717327
+C1s K3 old share,0.1,0.2,g,0.08601153142321022
+C1s K3 old share,0.1,0.2,a,0.008333926877687959
+C1s K3 old share,0.3,0.05,g,0.056847979877637816
+C1s K3 old share,0.3,0.05,a,0.005153037268931768
+C1s K3 old share,0.3,0.2,g,0.06933010568647206
+C1s K3 old share,0.3,0.2,a,0.01701213047722895
+C1s K3 old share,0.5,0.05,g,0.05101322743489033
+C1s K3 old share,0.5,0.05,a,0.007919765676080558
+C1s K3 old share,0.5,0.2,g,0.03626942323281593
+C1s K3 old share,0.5,0.2,a,0.015366394074686906
+C1s K4 old share (paper v1),0.1,0.05,g,0.09122302243504359
+C1s K4 old share (paper v1),0.1,0.05,a,0.0044455382842011545
+C1s K4 old share (paper v1),0.1,0.2,g,0.30986657929385386
+C1s K4 old share (paper v1),0.1,0.2,a,0.03277948474657935
+C1s K4 old share (paper v1),0.3,0.05,g,0.07291803171986577
+C1s K4 old share (paper v1),0.3,0.05,a,0.0067126913911356835
+C1s K4 old share (paper v1),0.3,0.2,g,0.2429778301858103
+C1s K4 old share (paper v1),0.3,0.2,a,0.05980772717199254
+C1s K4 old share (paper v1),0.5,0.05,g,0.0509734110755062
+C1s K4 old share (paper v1),0.5,0.05,a,0.00804859731713227
+C1s K4 old share (paper v1),0.5,0.2,g,0.13455633874287573
+C1s K4 old share (paper v1),0.5,0.2,a,0.05766805045299544
+C1 (alpha fitted),0.1,0.05,g,0.08257541078969739
+C1 (alpha fitted),0.1,0.05,a,0.007345715653490727
+C1 (alpha fitted),0.1,0.2,g,0.23688508650837925
+C1 (alpha fitted),0.1,0.2,a,0.018958595689177408
+C1 (alpha fitted),0.3,0.05,g,0.07974656658041948
+C1 (alpha fitted),0.3,0.05,a,0.013709520406031942
+C1 (alpha fitted),0.3,0.2,g,0.18614496802350447
+C1 (alpha fitted),0.3,0.2,a,0.03816252457847453
+C1 (alpha fitted),0.5,0.05,g,0.06179636808141243
+C1 (alpha fitted),0.5,0.05,a,0.027536505151672688
+C1 (alpha fitted),0.5,0.2,g,0.1169215667316463
+C1 (alpha fitted),0.5,0.2,a,0.06902457306614337

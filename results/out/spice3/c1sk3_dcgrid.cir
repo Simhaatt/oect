@@ -1,0 +1,12 @@
+* c1sk3 DC grid
+.include oect_c1sk3.lib
+Vg g 0 DC 0
+Vd d 0 DC 0
+X1 d g 0 oect_c1sk3
+.options reltol=1e-4
+.dc Vg -0.3 0.8 0.005 Vd -0.6 0.6 0.05
+.control
+run
+wrdata c1sk3_dcgrid.dat i(Vd) i(Vg) v(X1.x0)
+.endc
+.end

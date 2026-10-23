@@ -1,0 +1,14 @@
+device: cpu | torch 2.14.1+cu130
+DATA_DIR: /kaggle/input/oect-transients-dataset
+OUT_DIR : /home/claude/oect/run/out
+D1_Vd+0.01 steps: 168 min dt 5.0e-04 max dt 0.44
+D1bS6_Vd+0.1 steps: 528 min dt 2.0e-04 max dt 0.01
+  dataset  max_abs_diff_id_scaled  max_abs_diff_ig_scaled  loss_fitted  loss_after_phys_refit  rel_change
+0      D1            6.139278e-06                0.000075     0.065652               0.065548   -0.001591
+1      D2            1.378357e-06                0.000094     0.042844               0.041543   -0.030364
+2     D3A            7.450581e-07                0.000036     0.004836               0.004833   -0.000612
+3     D3B            2.556480e-07                0.000010     0.003917               0.003916   -0.000206
+D2 V_G=-0.6: mu model 1.74 vs Kim 1.96; C* model 143 vs 163; muC* 249 vs 319
+D2 V_G=-0.5: mu model 1.54 vs Kim 1.49; C* model 166 vs 154; muC* 256 vs 230
+D2 V_G=-0.4: mu model 0.967 vs Kim 0.76; C* model 167 vs 151; muC* 162 vs 115
+D2 V_G=-0.3: mu model 0.101 vs Kim 0.168; C* model 152 vs 150; muC* 15.3 vs 25.1

@@ -1,0 +1,9 @@
+seed 0: branch k_ref (1/s) = [115.1969985961914, 5.0370001792907715, 2.115000009536743], C = [0.18199999630451202, 0.5180000066757202, 0.40299999713897705], f(V_d=0) = 0.093, f slope = -1.301, leakage = [-56.560001373291016, 25.940000534057617] µA (offset, slope per normalised V_g)
+seed 1: branch k_ref (1/s) = [122.36799621582031, 4.736999988555908, 1.2389999628067017], C = [0.16699999570846558, 0.5210000276565552, 0.06400000303983688], f(V_d=0) = 0.080, f slope = -0.013, leakage = [-37.52000045776367, 3.6700000762939453] µA (offset, slope per normalised V_g)
+seed 2: branch k_ref (1/s) = [105.63200378417969, 6.6519999504089355, 0.7870000004768372], C = [0.2160000056028366, 0.29100000858306885, 0.31299999356269836], f(V_d=0) = 0.085, f slope = -0.448, leakage = [-43.150001525878906, -5.070000171661377] µA (offset, slope per normalised V_g)
+D1_Vd-0.40: charge at 10 s, model 297.5 µC vs ∫(I_g,meas − I_leak) 394.0 µC
+D1_Vd-0.05: charge at 10 s, model 203.6 µC vs ∫(I_g,meas − I_leak) 256.4 µC
+D1_Vd-0.01: charge at 10 s, model 189.1 µC vs ∫(I_g,meas − I_leak) 235.9 µC
+D1_Vd+0.01: charge at 10 s, model 184.2 µC vs ∫(I_g,meas − I_leak) 232.4 µC
+D1_Vd+0.05: charge at 10 s, model 177.1 µC vs ∫(I_g,meas − I_leak) 209.5 µC
+D1_Vd+0.40: charge at 10 s, model 96.3 µC vs ∫(I_g,meas − I_leak) 64.4 µC

@@ -1,0 +1,15 @@
+device: cpu | torch 2.14.1+cu130
+DATA_DIR: /kaggle/input/oect-transients-dataset
+OUT_DIR : /home/claude/oect/run/out
+D1_Vd+0.01 steps: 168 min dt 5.0e-04 max dt 0.44
+D1bS6_Vd+0.1 steps: 528 min dt 2.0e-04 max dt 0.01
+[restart 0] p=22 N=2016 SSR=66.1767 s2=0.03319 thr=0.1274 J0=76.3723
+  lower optimum found while profiling q[0] (dJ = -21.9357); restarting
+[restart 1] p=22 N=2016 SSR=47.9907 s2=0.02407 thr=0.0924 J0=54.4243
+14:03:58 q[0] val 0.006944 gnSE 0.000621 CI [0.005701906440597719, 0.008981256262828908] minDJ 0 (45s)
+14:04:28 q[1] val 0.1069 gnSE 0.00396 CI [0.10011755459046953, 0.1140450149056894] minDJ 0 (30s)
+14:05:07 q[2] val 0.4404 gnSE 0.0184 CI [0.40852457596698594, 0.47401469868228474] minDJ 0 (40s)
+14:05:52 h[0] val -0.07075 gnSE 0.00965 CI [-0.09174627513798454, -0.0534486936215369] minDJ 0 (45s)
+14:06:36 h[1] val -0.06083 gnSE 0.00805 CI [-0.07366013327680468, -0.04787319195512754] minDJ 0 (44s)
+14:07:09 h[2] val -0.7351 gnSE 0.0224 CI [-0.7583869312279659, -0.7125968015016586] minDJ 0 (33s)
+finished

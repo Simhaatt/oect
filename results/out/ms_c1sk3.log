@@ -1,0 +1,46 @@
+device: cpu | torch 2.14.1+cu130
+DATA_DIR: /kaggle/input/oect-transients-dataset
+OUT_DIR : /home/claude/oect/run/out
+D1_Vd+0.01 steps: 168 min dt 5.0e-04 max dt 0.44
+D1bS6_Vd+0.1 steps: 528 min dt 2.0e-04 max dt 0.01
+14:37:04 Compact closed-form sym K3 (C1s) | start 0 fold 0 loss 0.0603
+14:37:20 Compact closed-form sym K3 (C1s) | start 0 fold 1 loss 0.0823
+14:37:38 Compact closed-form sym K3 (C1s) | start 0 fold 2 loss 0.0214
+14:37:47 Compact closed-form sym K3 (C1s) | start 0 gate step
+14:38:02 Compact closed-form sym K3 (C1s) | start 1 fold 0 loss 0.0582
+14:38:19 Compact closed-form sym K3 (C1s) | start 1 fold 1 loss 0.0757
+14:38:41 Compact closed-form sym K3 (C1s) | start 1 fold 2 loss 0.0517
+14:38:54 Compact closed-form sym K3 (C1s) | start 1 gate step
+14:39:13 Compact closed-form sym K3 (C1s) | start 2 fold 0 loss 0.0868
+14:39:31 Compact closed-form sym K3 (C1s) | start 2 fold 1 loss 0.1028
+14:39:47 Compact closed-form sym K3 (C1s) | start 2 fold 2 loss 0.0437
+14:39:58 Compact closed-form sym K3 (C1s) | start 2 gate step
+14:40:16 Compact closed-form sym K3 (C1s) | start 3 fold 0 loss 0.2313
+14:40:34 Compact closed-form sym K3 (C1s) | start 3 fold 1 loss 0.0887
+14:40:53 Compact closed-form sym K3 (C1s) | start 3 fold 2 loss 0.0220
+14:41:03 Compact closed-form sym K3 (C1s) | start 3 gate step
+14:41:20 Compact closed-form sym K3 (C1s) | start 4 fold 0 loss 0.0826
+14:41:36 Compact closed-form sym K3 (C1s) | start 4 fold 1 loss 0.1001
+14:41:51 Compact closed-form sym K3 (C1s) | start 4 fold 2 loss 0.0349
+14:42:01 Compact closed-form sym K3 (C1s) | start 4 gate step
+14:42:14 Compact closed-form sym K3 (C1s) | start 5 fold 0 loss 0.0687
+14:42:28 Compact closed-form sym K3 (C1s) | start 5 fold 1 loss 0.0862
+14:42:46 Compact closed-form sym K3 (C1s) | start 5 fold 2 loss 0.0516
+14:42:55 Compact closed-form sym K3 (C1s) | start 5 gate step
+14:43:10 Compact closed-form sym K3 (C1s) | start 6 fold 0 loss 0.1007
+14:43:26 Compact closed-form sym K3 (C1s) | start 6 fold 1 loss 0.0900
+14:43:40 Compact closed-form sym K3 (C1s) | start 6 fold 2 loss 0.0803
+14:43:49 Compact closed-form sym K3 (C1s) | start 6 gate step
+14:44:04 Compact closed-form sym K3 (C1s) | start 7 fold 0 loss 0.2193
+14:44:19 Compact closed-form sym K3 (C1s) | start 7 fold 1 loss 0.2397
+14:44:41 Compact closed-form sym K3 (C1s) | start 7 fold 2 loss 0.0910
+14:44:53 Compact closed-form sym K3 (C1s) | start 7 gate step
+14:45:18 Compact closed-form sym K3 (C1s) | start 8 fold 0 loss 0.1418
+14:45:43 Compact closed-form sym K3 (C1s) | start 8 fold 1 loss 0.1120
+14:46:07 Compact closed-form sym K3 (C1s) | start 8 fold 2 loss 0.0280
+14:46:20 Compact closed-form sym K3 (C1s) | start 8 gate step
+14:46:41 Compact closed-form sym K3 (C1s) | start 9 fold 0 loss 0.1289
+14:47:08 Compact closed-form sym K3 (C1s) | start 9 fold 1 loss 0.1034
+14:47:32 Compact closed-form sym K3 (C1s) | start 9 fold 2 loss 0.0256
+14:47:48 Compact closed-form sym K3 (C1s) | start 9 gate step
+finished

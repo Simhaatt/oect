@@ -1,0 +1,9 @@
+model,Vd,role,R2_Id,R2_Ig
+"L0: D1 fit scaled, no refit",0.1,train,-1.4889179445166039,-1091943.538174041
+"L0: D1 fit scaled, no refit",0.6,test: V_D 6x,-0.4545695883103398,-252352.94209440975
+"L2: from D1, refit (headline)",0.1,train,0.7402000589195825,0.9703678454445045
+"L2: from D1, refit (headline)",0.6,test: V_D 6x,-1.2998025426569524,0.16508956112543904
+L3: default init,0.1,train,0.7680646099183951,0.7100881040904579
+L3: default init,0.6,test: V_D 6x,-2.202806272511478,0.09447466877346622
+"K1: one branch, default init",0.1,train,-8.039803514336974e-05,0.4033686938840192
+"K1: one branch, default init",0.6,test: V_D 6x,-0.4632139155535291,-0.06768339810723956

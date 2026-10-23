@@ -1,0 +1,26 @@
+{
+ "c1": {
+  "model": "c1",
+  "points_expected": 5525,
+  "points_returned": 5525,
+  "finite": 5525,
+  "warnings": 0,
+  "seconds": 1.0206587314605713
+ },
+ "c1s": {
+  "model": "c1s",
+  "points_expected": 5525,
+  "points_returned": 5525,
+  "finite": 5525,
+  "warnings": 0,
+  "seconds": 1.0715882778167725
+ },
+ "c2s": {
+  "model": "c2s",
+  "points_expected": 5525,
+  "points_returned": 5525,
+  "finite": 5525,
+  "warnings": 0,
+  "seconds": 0.676476240158081
+ }
+}

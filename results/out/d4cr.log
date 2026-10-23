@@ -1,0 +1,10 @@
+device: cpu | torch 2.14.1+cu130
+DATA_DIR: /kaggle/input/oect-transients-dataset
+OUT_DIR : /home/claude/oect/run/out
+D1_Vd+0.01 steps: 168 min dt 5.0e-04 max dt 0.44
+D1bS6_Vd+0.1 steps: 528 min dt 2.0e-04 max dt 0.01
+11:06:36 d4cr Fig.S08 Compact closed-form reduced (C1r) C1r 0 0.12s/ep
+11:06:58 d4cr Fig.S09 Compact closed-form reduced (C1r) C1r 0 0.11s/ep
+11:07:21 d4cr Fig.S12 Compact closed-form reduced (C1r) C1r 0 0.11s/ep
+11:07:43 d4cr Fig.S13 Compact closed-form reduced (C1r) C1r 0 0.11s/ep
+11:07:43 d4cr finished

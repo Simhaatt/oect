@@ -1,0 +1,11 @@
+# generated
+/out/
+data/raw/
+data/processed/
+code/d5/*.csv
+spice/src/
+spice/bin/
+spice/va_build/run_*/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

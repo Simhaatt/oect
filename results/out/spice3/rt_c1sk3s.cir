@@ -1,0 +1,12 @@
+* runtime rt_c1sk3s
+.include rt_c1sk3s.lib
+Vg g 0 PWL(0 0 1u 0.3 5 0.3 5.000001 0.5 10 0.5)
+Vd d 0 DC -0.05
+X1 d g 0 oect_c1sk3s
+.options reltol=1e-4 abstol=1e-15 method=gear
+.tran 0.1m 10 0 2m
+.control
+run
+wrdata rt_c1sk3s.dat i(Vd)
+.endc
+.end

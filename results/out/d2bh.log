@@ -1,0 +1,12 @@
+device: cpu | torch 2.14.1+cu130
+DATA_DIR: /kaggle/input/oect-transients-dataset
+OUT_DIR : /home/claude/oect/run/out
+D1_Vd+0.01 steps: 168 min dt 5.0e-04 max dt 0.44
+D1bS6_Vd+0.1 steps: 528 min dt 2.0e-04 max dt 0.01
+20:04:15 d2bh L2 full fine-tune 0
+20:17:14 d2bh L3 from scratch 0
+20:30:25 d2bh L2 full fine-tune 1
+20:43:35 d2bh L3 from scratch 1
+20:56:27 d2bh L2 full fine-tune 2
+21:09:28 d2bh L3 from scratch 2
+21:09:28 d2bh finished
