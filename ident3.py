@@ -10,6 +10,16 @@ import oect_lib as L
 torch.set_default_dtype(torch.float64)
 name, tag, full = sys.argv[1], sys.argv[2], sys.argv[3]
 sel = sys.argv[4] if len(sys.argv) > 4 else None
+NORM = os.environ.get("NORM", "0") == "1"     # exact reparameterisation: q_i = a_i (charge), h_i = g1_i * a_i (conductance per normalised state)
+import torch.nn as nn
+class Norm(nn.Module):
+    def __init__(s, base):
+        super().__init__(); s.base = base; s.sym_share = getattr(base, "sym_share", False)
+        s.q = nn.Parameter(base.cm_a.detach().clone()); s.h = nn.Parameter((base.g1 * base.cm_a).detach().clone())
+        base.cm_a.requires_grad_(False); base.g1.requires_grad_(False)
+    def forward(s, b):
+        a = torch.where(s.q.abs() < 1e-12, torch.full_like(s.q, 1e-12), s.q)
+        return torch.func.functional_call(s.base, {"cm_a": a, "g1": s.h / a}, (b,))
 OUT = os.path.join(L.OUT_DIR, "ident3"); os.makedirs(OUT, exist_ok=True)
 sc = L.Scaler([L.SEQ[t] for t in L.D1_IDS], vg_range=L.D1_VG_RANGE)
 dbl = lambda d: {k: (v.double() if torch.is_tensor(v) and v.is_floating_point() else v) for k, v in d.items()}
@@ -18,7 +28,7 @@ tb = L.make_transfer_batch(L.transfer_targets(), sc, hold_T=1); tb = dict(tb, ba
 NB = int(b["mask"].sum().item()); SKIP = {"log_kref", "res_scale"}
 def obj(m):
     l = L.loss_fn(m(b), b)[0] + L.transfer_loss(m, tb); return l * NB
-def free_params(m): return [q for k, q in m.named_parameters() if q.requires_grad and k not in SKIP]
+def free_params(m): return [q for k, q in m.named_parameters() if q.requires_grad and k.split(".")[-1] not in SKIP]
 def lbfgs(m, params, iters=300, fix=None):
     opt = torch.optim.LBFGS(params, lr=1, max_iter=iters, tolerance_grad=1e-9, tolerance_change=1e-12, history_size=50, line_search_fn="strong_wolfe")
     def closure():
@@ -32,7 +42,8 @@ def lbfgs(m, params, iters=300, fix=None):
 ref_p = os.path.join(OUT, f"{tag}_ref.pt")
 m0 = L.MODELS[name]().double()
 if getattr(m0, "sym_share", False): SKIP.add("f_logit")
-if os.path.exists(ref_p): m0.load_state_dict(torch.load(ref_p))
+if os.path.exists(ref_p) and NORM: m0 = Norm(m0); m0.load_state_dict(torch.load(ref_p))
+elif os.path.exists(ref_p): m0.load_state_dict(torch.load(ref_p))
 else:
     L.set_seed(0); mf = L.MODELS[full]()
     b32 = L.make_batch([L.SEQ[t] for t in L.D1_IDS], sc); tb32 = L.make_transfer_batch(L.transfer_targets(), sc, hold_T=1)
@@ -42,7 +53,9 @@ else:
     sd["cm_b"] = torch.zeros_like(sd["cm_b"]); sd["log_C"] = torch.zeros_like(sd["log_C"]); m0.load_state_dict(sd)
     J_adam = float(obj(m0).item())
     for _ in range(5): J = lbfgs(m0, free_params(m0))
-    print(f"reference: Adam fit J = {J_adam:.4f} -> L-BFGS J = {J:.4f}", flush=True); torch.save(m0.state_dict(), ref_p)
+    print(f"reference: Adam fit J = {J_adam:.4f} -> L-BFGS J = {J:.4f}", flush=True)
+    if NORM: m0 = Norm(m0); print(f"normalised: J = {float(obj(m0).item()):.4f}", flush=True)
+    torch.save(m0.state_dict(), ref_p)
 def gn_se(m):
     params = free_params(m); out = m(b); msk = b["mask"] > 0
     r = torch.cat([((out["id"] - b["id_n"]) * torch.sqrt(b["w_id"])[:, None])[msk], ((out["ig"] - b["ig_n"]) * torch.sqrt(b["w_ig"])[:, None])[msk]])
@@ -53,7 +66,7 @@ def gn_se(m):
     J = torch.stack(J).detach().numpy(); F = J.T @ J; ev, V = np.linalg.eigh(F); Fi = (V / np.maximum(ev, ev.max() * 1e-16)) @ V.T
     SSR = float((r ** 2).sum()); N = r.numel(); p = J.shape[1]; s2 = SSR / (N - p)
     return np.sqrt(np.maximum(np.diag(Fi) * s2, 0)), s2, SSR, N, p, ev
-labels = [(k, j) for k, q in m0.named_parameters() if q.requires_grad and k not in SKIP for j in range(q.numel())]
+labels = [(k, j) for k, q in m0.named_parameters() if q.requires_grad and k.split(".")[-1] not in SKIP for j in range(q.numel())]
 idx_all = list(range(len(labels)))
 if sel: a_, b_ = map(int, sel.split("-")); idx_all = [i for i in idx_all if a_ <= i <= b_]
 RP = os.path.join(OUT, f"{tag}_profiles{'_' + sel if sel else ''}.json")

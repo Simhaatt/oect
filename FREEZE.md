@@ -1,3 +1,26 @@
+# Version 4 (draft, rules stated 23 Oct 2026 before any version-4 test run)
+
+Finding that triggered it (training data only): the profile-likelihood refits in an exact reparameterisation of C1r
+(normalised states: s_i = a_i * s_hat_i, so a_i is the branch charge weight and h_i = g1_i * a_i the conductance per
+normalised state) found a lower optimum of the full-D1 objective: J = 54.42 vs 76.37 (SSR 48.0 vs 66.2). The standard
+protocol (600 Adam epochs + L-BFGS polish, default initialisation, seed 0) run in the normalised parameterisation reaches
+J = 54.425 directly. The model function is unchanged; only the coordinates the optimiser works in change.
+
+Rules for version 4 (applied unchanged whatever the test results):
+1. Parameterisation: "Compact closed-form norm K3 symshare (C1n)" for all compact C1s fits (reduced, 22 parameters),
+   converted exactly to the released C1s form for SPICE/Verilog-A (oect_lib.denorm_state). Reason: lower training objective.
+2. Leakage path (AC symmetry): fit "Compact closed-form norm K3 symterm (C1n)" (leakage split like the ionic current) on
+   all six D1 records + transfer curves with the same protocol. Adopt it if J_symterm <= 1.01 * J_symshare.
+3. Output conductance: compute min g_ds of the steady state of the full-D1 fit for V_G in [-0.3, 0.8] V, |V_D| <= 0.4 V.
+   If negative, add the penalty lambda * mean(relu(-g_ds)^2) on that grid with the smallest lambda in {0.01, 0.1, 1}
+   that gives min g_ds >= 0; adopt it if J rises by at most 1 %; otherwise keep the unpenalised fit and report g_ds < 0.
+4. K rule, C1t rule (with "Compact tied-G norm K3 symshare (C1tn)") and item-12 rule: unchanged.
+5. Multi-start: 10 starts reported as before; also report the start with the lowest training loss per fold.
+6. Baselines C1, C2s, diffusion, Bernards-type: polished protocol (v3), seed 0, so every compact model is fitted to the
+   end of L-BFGS.
+
+---
+
 # Frozen final model, version 3 (22 Oct 2026; protocol change only, model equations as in version 2)
 
 Why version 3: the fixed-epoch Adam fits of version 2 stopped short of the optimum (D1 objective 88.8 after 600 epochs,

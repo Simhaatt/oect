@@ -191,8 +191,8 @@ def nparams(m): return sum(p.numel() for p in m.parameters() if p.requires_grad)
 
 
 class HybridODE(nn.Module):
-    def __init__(self, kind="kan", n_states=3, hidden=4, use_res=True, leak_vd=False, spline_reg=None, spline_noise=0.05, veff=False, vd_norm=False, fixed_rates=False, q_knots=1, use_dl=True, fix_alpha=None, reduced=False, tied_g=False, a_init=0.5, sym_share=False, sym_term=False):
-        super().__init__(); self.fixed_rates = fixed_rates; self.tied_g = tied_g; self.sym_share = sym_share or sym_term; self.sym_term = sym_term     # rates independent of V_g and state (linear-circuit prior)
+    def __init__(self, kind="kan", n_states=3, hidden=4, use_res=True, leak_vd=False, spline_reg=None, spline_noise=0.05, veff=False, vd_norm=False, fixed_rates=False, q_knots=1, use_dl=True, fix_alpha=None, reduced=False, tied_g=False, a_init=0.5, sym_share=False, sym_term=False, norm=False):
+        super().__init__(); self.norm = norm; self.fixed_rates = fixed_rates; self.tied_g = tied_g; self.sym_share = sym_share or sym_term; self.sym_term = sym_term     # rates independent of V_g and state (linear-circuit prior)
         self.kind, self.ns, self.use_res, self.leak_vd, self.veff = kind, n_states, use_res, leak_vd, veff
         # veff: the ionic networks see only the effective gate-channel voltage V_g - alpha*V_d (Bernards: alpha = 1/2),
         # and the drain-current correction is proportional to V_d. V_d then enters only through physically motivated paths.
@@ -283,7 +283,8 @@ class HybridODE(nn.Module):
             return torch.cat([self.q_eq(vgn).unsqueeze(-1) * torch.softmax(self.q_phi, 0), (self.q_lin * vgn * float(self.use_dl)).unsqueeze(-1)], -1)
         if self.kind == "compact":
             u = vgn.unsqueeze(-1)
-            return self.cm_b + self.cm_a * torch.sigmoid((u - self.cm_v) / self.cm_lw.exp())
+            sig = torch.sigmoid((u - self.cm_v) / self.cm_lw.exp())
+            return sig if getattr(self, "norm", False) else self.cm_b + self.cm_a * sig      # norm: state normalised to the branch amplitude
         if self.kind == "diffusion":
             seq = self.dif_a * torch.sigmoid((vgn - self.dif_v0) / self.dif_lw.exp())
             return torch.cat([(self.rc_a * seq).unsqueeze(-1), seq.unsqueeze(-1) * self.dif_w], -1)
@@ -329,6 +330,7 @@ class HybridODE(nn.Module):
         g1 = self.g1
         if self.kind == "diffusion": C = C[:1].expand(self.ns); g1 = self.g1[:1].expand(self.ns)   # one capacitance, one conductance slope
         if self.kind.startswith("bh"): C = torch.ones(S.shape[-1], device=S.device)
+        if getattr(self, "norm", False): C = self.cm_a                   # norm: a_i is the branch charge weight, g1_i the conductance per normalised state
         ich = ((S[:, 1:] - S[:, :-1]) * C).sum(-1) / dt                 # interval-mean charging current (scaled)
         sbar = 0.5 * (S[:, 1:] + S[:, :-1])
         ig = ich + self.leak_current(vgn, vdn_true)
@@ -655,11 +657,26 @@ for _K in (1, 2, 5):
 for _K in (3, 4):
     MODELS[f"Compact tied-G sym K{_K} symshare (C1t)"] = (lambda K=_K: HybridODE("compact", n_states=K, use_res=False, veff=True, vd_norm=True, fix_alpha=0.5, reduced=True, tied_g=True, a_init=0.5 * math.exp(-1), sym_share=True))
     MODELS[f"Compact closed-form reduced K{_K} symshare (C1r)"] = (lambda K=_K: HybridODE("compact", n_states=K, use_res=False, veff=True, vd_norm=True, fix_alpha=0.5, reduced=True, sym_share=True))
+    MODELS[f"Compact closed-form norm K{_K} symshare (C1n)"] = (lambda K=_K: HybridODE("compact", n_states=K, use_res=False, veff=True, vd_norm=True, fix_alpha=0.5, reduced=True, sym_share=True, norm=True))
 for _K in (1, 2, 3, 4, 5):
     MODELS[f"Compact closed-form sym K{_K} symterm (C1s)"] = (lambda K=_K: HybridODE("compact", n_states=K, use_res=False, veff=True, vd_norm=True, fix_alpha=0.5, sym_term=True))
     MODELS[f"Compact closed-form reduced K{_K} symterm (C1r)"] = (lambda K=_K: HybridODE("compact", n_states=K, use_res=False, veff=True, vd_norm=True, fix_alpha=0.5, reduced=True, sym_term=True))
     MODELS[f"Compact tied-G sym K{_K} symterm (C1t)"] = (lambda K=_K: HybridODE("compact", n_states=K, use_res=False, veff=True, vd_norm=True, fix_alpha=0.5, reduced=True, tied_g=True, a_init=0.5 * math.exp(-1), sym_term=True))
 MODELS["Compact closed-form sym K3 symshare (C1s)"] = lambda: HybridODE("compact", n_states=3, use_res=False, veff=True, vd_norm=True, fix_alpha=0.5, sym_share=True)
+for _K in (1, 2, 3, 4, 5):   # revision 4: normalised state (exact reparameterisation of C1r: a_i = charge weight, g1_i = conductance per normalised state)
+    MODELS[f"Compact closed-form norm K{_K} symshare (C1n)"] = (lambda K=_K: HybridODE("compact", n_states=K, use_res=False, veff=True, vd_norm=True, fix_alpha=0.5, reduced=True, sym_share=True, norm=True))
+MODELS["Compact tied-G norm K3 symshare (C1tn)"] = lambda: HybridODE("compact", n_states=3, use_res=False, veff=True, vd_norm=True, fix_alpha=0.5, reduced=True, tied_g=True, a_init=0.5 * math.exp(-1), sym_share=True, norm=True)
+MODELS["Compact closed-form norm K3 symterm (C1n)"] = lambda: HybridODE("compact", n_states=3, use_res=False, veff=True, vd_norm=True, fix_alpha=0.5, reduced=True, sym_term=True, norm=True)
 MODELS["Compact closed-form sym symshare (C1s)"] = lambda: HybridODE("compact", n_states=4, use_res=False, veff=True, vd_norm=True, fix_alpha=0.5, sym_share=True)
 MAIN = "HybridODE-KAN (main)"
 D1_IDS = sorted([t for t in SEQ if t.startswith("D1_")])
+
+
+def denorm_state(m):
+    """Exact conversion of a normalised-state compact model (C1n / C1tn) into the standard parameterisation (load into the
+    matching C1s / C1r / C1t model): s_i = a_i * s_hat_i, so cm_a = a_i, cm_b = 0, log_C = 0, g1_i = h_i / a_i (tied: unchanged)."""
+    sd = {k: v.detach().clone() for k, v in m.state_dict().items()}
+    if not getattr(m, "norm", False): return sd
+    if not m.tied_g: sd["g1"] = sd["g1"] / sd["cm_a"]
+    sd["cm_b"] = torch.zeros_like(sd["cm_b"]); sd["log_C"] = torch.zeros_like(sd["log_C"])
+    return sd
