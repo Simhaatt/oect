@@ -2,7 +2,7 @@
 
 Code, fitted parameters and Verilog-A release for a charge-conserving compact model of organic electrochemical
 transistors (OECTs), fitted to measured gate-step transients and tested on four more public data sets.
-Paper: Simhaa T. T. and B. Sivakumar, submitted to IEEE Transactions on Electron Devices (citation added when published).
+Accompanies a manuscript by Simhaa T. T. and B. Sivakumar (in preparation; the citation will be added here).
 
 ## The model
 
