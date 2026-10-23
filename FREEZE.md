@@ -1,3 +1,24 @@
+# D5 test protocol (stated 23 Oct 2026 before any D5 fit)
+
+Data: Bisquert & Keene, Adv. Sci. 2025 (10.1002/advs.202410393), Zenodo 10.5281/zenodo.14000203 (CC BY 4.0). PEDOT:PSS
+(PH1000 + 6% EG + 1% GOPS, 224 nm), 100 mM NaCl, Ag/AgCl gate, Keysight B2902A. AC: 25 mV gate sine, V_G = -0.1 V.
+Only current amplitudes are used: in the deposited file the phase of i_d relative to i_g is exactly +90.0 deg at every
+frequency in every block, so the relative phase is processed, not measured. Frequencies 1-28 Hz only (15 points): above
+about 30 Hz the gate current is limited by the series (electrolyte) resistance, which the compact model does not contain.
+Model: final C1n K3 (version 4), same equations, standalone physical-unit implementation (run/d5/d5_model.py) checked against
+oect_lib. Geometry enters only through two scales: gate charge and leakage proportional to W*L, drain conductance to W/L.
+Train (device L = 800 um, W = 100 um, V_D = 0.1 V only): the transfer sweep at V_D = 0.1 V as a transient (V_G(t), I_D, I_G)
+and the AC amplitudes |i_d|, |i_g| at V_D = 0.1 V. Same protocol: Adam then L-BFGS.
+Initialisations: (L2, headline) the final D1 fit scaled to the D5 geometry, all parameters then refitted; (L3) default
+initialisation. (L0) the scaled D1 fit with no refit is reported as a cross-laboratory zero-shot check.
+Tests: (1) AC amplitudes at V_D = 0.6 V (6x the training drain bias); (2) the transfer sweep at V_D = 0.6 V; (3) AC amplitudes
+of five other channels (L x W = 100x100, 100x200, 100x400, 200x100, 400x100 um) at V_D = 0.1 V, predicted by the geometry
+scales alone, no refit. Metrics: R2 of ln|i| over 1-28 Hz per curve; median absolute percentage error of |i|; ratio of
+predicted to measured |i_d| at 1 and 10 Hz; R2 of I_D(t), I_G(t) for the sweeps. Baselines: C1n with K = 1 (same protocol)
+and the quasi-static limit of the L2 fit (all branches instantaneous).
+
+---
+
 # Frozen final model, version 4 (23 Oct 2026; rules below were stated and committed (4fc4987) before any version-4 test run)
 
 Finding that triggered it (training data only): the profile-likelihood refits in an exact reparameterisation of C1r
