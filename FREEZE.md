@@ -1,4 +1,4 @@
-# Version 4 (draft, rules stated 23 Oct 2026 before any version-4 test run)
+# Frozen final model, version 4 (23 Oct 2026; rules below were stated and committed (4fc4987) before any version-4 test run)
 
 Finding that triggered it (training data only): the profile-likelihood refits in an exact reparameterisation of C1r
 (normalised states: s_i = a_i * s_hat_i, so a_i is the branch charge weight and h_i = g1_i * a_i the conductance per
@@ -18,6 +18,18 @@ Rules for version 4 (applied unchanged whatever the test results):
 5. Multi-start: 10 starts reported as before; also report the start with the lowest training loss per fold.
 6. Baselines C1, C2s, diffusion, Bernards-type: polished protocol (v3), seed 0, so every compact model is fitted to the
    end of L-BFGS.
+
+Outcomes (23 Oct 2026; author's decision after the results: follow rule 1, version 4 is final):
+- Rule 1: adopted. Final model = C1n K3 (normalised parameterisation), converted exactly to the released C1s form.
+- Rule 2: J_symterm = 119.0 vs J_symshare = 54.4 -> leakage stays at the source (AC asymmetry 6.2% max, 0.47% median).
+- Rule 3: min g_ds of the version-4 fit = +0.11 mS (steady state) / +0.45 mS (ngspice, |V_D| <= 0.4 V) -> no penalty needed.
+- Rule 4: K rule selects K = 5 (best within-range R2 on both currents: 0.945 / 0.986); K = 5 extrapolates to 0.4 V with
+  189% error, so K = 3 is kept as a stated deviation. C1tn fails the C1t rule (D2 10 Hz |I_D| -0.10, D3 rate I_D -0.07,
+  D4 10 Hz |I_D| -0.11, |I_G| -0.08). Item 12: the AC loss lowers the 10 Hz |I_G| R2 (0.974 -> 0.840), so it is not kept.
+- Rule 5: 10 starts, 0.4 V NRMSE 9.9-13.2%.
+- Rule 6: baselines polished (out/rev3_baselines_polished.csv).
+- Stages: d1kN, d1TkN, extkN, extTkN, interp_c1nk3T, d2_c1nk3, d2ac_c1nk3, p3rate_c1nk3, p3vd_c1nk3, d4_c1nk3, ms_c1nk3,
+  d1vgm_c1nk3, d1vgp_c1nk3, extract_c1nk3, ident3/c1nk3_*; standard-form copies *_c1sk3sN; circuit files *c1sk3sN*.
 
 ---
 

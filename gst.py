@@ -3,7 +3,7 @@ import os, pickle, numpy as np, pandas as pd, torch
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 import oect_lib as L
 OUT = os.path.join(L.OUT_DIR, os.environ.get("SPDIR", "spice2")); os.makedirs(OUT, exist_ok=True)
-MOD = {"C1": ("Compact closed-form 4b Veff (C1)", "interpC1"), "C1s": ("Compact closed-form sym (C1s)", "interpC1sT"), "C2s": ("Compact Bernards sym (C2s)", "interpC2sT"), "C1sK3": ("Compact closed-form sym K3 (C1s)", "interp_c1sk3T"), "C1sK3s": ("Compact closed-form sym K3 symshare (C1s)", "interp_c1sk3sT"), "C1sK3sP": ("Compact closed-form sym K3 symshare (C1s)", "interp_c1sk3sPT")}
+MOD = {"C1": ("Compact closed-form 4b Veff (C1)", "interpC1"), "C1s": ("Compact closed-form sym (C1s)", "interpC1sT"), "C2s": ("Compact Bernards sym (C2s)", "interpC2sT"), "C1sK3": ("Compact closed-form sym K3 (C1s)", "interp_c1sk3T"), "C1sK3s": ("Compact closed-form sym K3 symshare (C1s)", "interp_c1sk3sT"), "C1sK3sN": ("Compact closed-form sym K3 symshare (C1s)", "interp_c1sk3sNT"), "C1sK3sP": ("Compact closed-form sym K3 symshare (C1s)", "interp_c1sk3sPT")}
 if os.environ.get('MODS'): MOD = {k: v for k, v in MOD.items() if k in os.environ['MODS'].split(',')}
 torch.set_default_dtype(torch.float64)
 def load(name, st):
