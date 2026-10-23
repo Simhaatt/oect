@@ -26,7 +26,7 @@ Outcomes (23 Oct 2026; author's decision after the results: follow rule 1, versi
 - Rule 4: K rule selects K = 5 (best within-range R2 on both currents: 0.945 / 0.986); K = 5 extrapolates to 0.4 V with
   189% error, so K = 3 is kept as a stated deviation. C1tn fails the C1t rule (D2 10 Hz |I_D| -0.10, D3 rate I_D -0.07,
   D4 10 Hz |I_D| -0.11, |I_G| -0.08). Item 12: the AC loss lowers the 10 Hz |I_G| R2 (0.974 -> 0.840), so it is not kept.
-- Rule 5: 10 starts, 0.4 V NRMSE 9.9-13.2%.
+- Rule 5: 10 starts, 0.4 V NRMSE 9.9-13.1%.
 - Rule 6: baselines polished (out/rev3_baselines_polished.csv).
 - Stages: d1kN, d1TkN, extkN, extTkN, interp_c1nk3T, d2_c1nk3, d2ac_c1nk3, p3rate_c1nk3, p3vd_c1nk3, d4_c1nk3, ms_c1nk3,
   d1vgm_c1nk3, d1vgp_c1nk3, extract_c1nk3, ident3/c1nk3_*; standard-form copies *_c1sk3sN; circuit files *c1sk3sN*.
