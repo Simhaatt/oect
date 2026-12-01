@@ -35,7 +35,7 @@ No third-party data are stored here. `data/download.py` fetches them from Zenodo
 | Set | Device | Source (all CC BY 4.0) | Use |
 |---|---|---|---|
 | D1 | PEDOT:PSS, Zhang & Bisquert 2025 | [10.5281/zenodo.17373839](https://doi.org/10.5281/zenodo.17373839) | training (gate steps, six V_D), transfer curves |
-| D1b | PEDOT:PSS, Zhang, Rivera-Sierra & Bisquert 2026 | [10.5281/zenodo.20662417](https://doi.org/10.5281/zenodo.20662417) | pulse-train test (Figure S6 only) |
+| D1b | PEDOT:PSS, Zhang, Rivera-Sierra & Bisquert 2026 | [10.5281/zenodo.20662417](https://doi.org/10.5281/zenodo.20662417) | planned blind test (Figure S6 pulse trains); not usable: no transistor action visible in the records |
 | D2, D4 | p(g3TT-T2); p(g42T-T), PEDOT:PSS, p(gNDI-gT2), Kim et al. 2024 | [10.5281/zenodo.11093664](https://doi.org/10.5281/zenodo.11093664) | small-signal test (D2), other polymers (D4) |
 | D3 | P3HT, Bisquert, Ilyassov & Tessler 2024 | [10.5281/zenodo.10987633](https://doi.org/10.5281/zenodo.10987633) | unseen scan rates and V_D |
 | D5 | PEDOT:PSS, six channel sizes, Bisquert & Keene 2025 | [10.5281/zenodo.14000203](https://doi.org/10.5281/zenodo.14000203) | channel-geometry and drain-bias test |
